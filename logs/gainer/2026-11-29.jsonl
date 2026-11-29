@@ -1,2 +1,4 @@
 {"t":1795888800000,"k":"gnew","b":"O","key":"O","tfs":["1h"],"c":1.021,"brk":1.0682,"peak":1.2427,"avoid":0,"tags":["spike"],"src":["okx","O-USDT-SWAP"]}
 {"t":1795888800000,"k":"gold","b":"O","key":"O","tfs":["1h"],"c":1.021,"brk":1.0682,"peak":1.2427,"avoid":0,"tags":["spike"],"src":["okx","O-USDT-SWAP"]}
+{"t":1795917600000,"k":"gnew","b":"EVAA","key":"EVAA","tfs":["1h"],"c":2.4921,"brk":2.63,"peak":2.8492,"avoid":0,"tags":["spike"],"src":["bitget","EVAAUSDT"]}
+{"t":1795917600000,"k":"gold","b":"EVAA","key":"EVAA","tfs":["1h"],"c":2.4921,"brk":2.63,"peak":2.8492,"avoid":0,"tags":["spike"],"src":["bitget","EVAAUSDT"]}
