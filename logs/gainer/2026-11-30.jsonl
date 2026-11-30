@@ -1,3 +1,5 @@
 {"t":1795993200000,"k":"gold","b":"ICNT","key":"ICNT","tfs":["1h"],"c":0.3398,"brk":0.3409,"peak":0.3487,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
 {"t":1795996800000,"k":"gold","b":"FIGHT","key":"FIGHT","tfs":["1h"],"c":0.010888,"brk":0.011569,"peak":0.014732,"avoid":0,"tags":["spike"],"src":["bitget","FIGHTUSDT"]}
 {"t":1796018400000,"k":"gnew","b":"FIGHT","key":"FIGHT","tfs":["1h"],"c":0.010633,"brk":0.012146,"peak":0.0166,"avoid":0,"tags":["spike"],"src":["bitget","FIGHTUSDT"]}
+{"t":1796025600000,"k":"gnew","b":"EVAA","key":"EVAA","tfs":["1h"],"c":10.3125,"brk":11.7321,"peak":13.1779,"avoid":0,"tags":["spike"],"src":["bitget","EVAAUSDT"]}
+{"t":1796025600000,"k":"gold","b":"EVAA","key":"EVAA","tfs":["1h"],"c":10.3125,"brk":11.7321,"peak":13.1779,"avoid":0,"tags":["spike"],"src":["bitget","EVAAUSDT"]}
