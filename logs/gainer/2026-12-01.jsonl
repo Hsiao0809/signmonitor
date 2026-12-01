@@ -5,3 +5,5 @@
 {"t":1796104800000,"k":"gnew","b":"FIGHT","key":"FIGHT","tfs":["4h"],"c":0.016675,"brk":0.019305,"peak":0.025296,"avoid":0,"tags":["spike"],"src":["bitget","FIGHTUSDT"]}
 {"t":1796104800000,"k":"gold","b":"FIGHT","key":"FIGHT","tfs":["4h"],"c":0.016675,"brk":0.019305,"peak":0.025296,"avoid":0,"tags":["spike"],"src":["bitget","FIGHTUSDT"]}
 {"t":1796104800000,"k":"gplan","b":"FIGHT","key":"FIGHT","tfs":["4h"],"c":0.016675,"brk":0.019305,"peak":0.025296,"lim":0.01799,"sl":0.02501,"qv":212617320,"push":1,"avoid":0,"tags":["spike"],"src":["bitget","FIGHTUSDT"]}
+{"t":1796115600000,"k":"gnew","b":"RIVER","key":"RIVER","tfs":["1h"],"c":0.9632,"brk":1.004,"peak":1.3493,"avoid":0,"tags":["spike"],"src":["okx","RIVER-USDT-SWAP"]}
+{"t":1796115600000,"k":"gold","b":"RIVER","key":"RIVER","tfs":["1h"],"c":0.9632,"brk":1.1014,"peak":1.3493,"avoid":0,"tags":["spike"],"src":["okx","RIVER-USDT-SWAP"]}
