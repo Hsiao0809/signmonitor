@@ -2,3 +2,4 @@
 {"t":1796140800000,"k":"gold","b":"RIVER","key":"RIVER","tfs":["4h"],"c":0.8231,"brk":0.8269,"peak":1.3493,"avoid":0,"tags":["spike"],"src":["okx","RIVER-USDT-SWAP"]}
 {"t":1796140800000,"k":"gplan","b":"RIVER","key":"RIVER","tfs":["4h"],"c":0.8231,"brk":0.8269,"peak":1.3493,"lim":0.825,"sl":1.2678,"qv":382018027,"push":1,"avoid":0,"tags":["spike"],"src":["okx","RIVER-USDT-SWAP"]}
 {"t":1796180400000,"k":"gold","b":"FIGHT","key":"FIGHT","tfs":["1h"],"c":0.025326,"brk":0.025592,"peak":0.02962,"avoid":0,"tags":["spike"],"src":["bitget","FIGHTUSDT"]}
+{"t":1796191200000,"k":"gold","b":"EVAA","key":"EVAA","tfs":["4h"],"c":12.5989,"brk":14.3286,"peak":19.2158,"avoid":0,"tags":["spike"],"src":["bitget","EVAAUSDT"]}
