@@ -7,3 +7,5 @@
 {"t":1796277600000,"k":"gold","b":"MEME","key":"MEME","tfs":["1h"],"c":0.0005201,"brk":0.0005671,"peak":0.0007247,"avoid":0,"tags":["spike"],"src":["okx","MEME-USDT-SWAP"]}
 {"t":1796281200000,"k":"gnew","b":"RIVER","key":"RIVER","tfs":["1h"],"c":0.9532,"brk":1.03,"peak":1.2775,"avoid":0,"tags":["spike"],"src":["okx","RIVER-USDT-SWAP"]}
 {"t":1796281200000,"k":"gold","b":"RIVER","key":"RIVER","tfs":["1h"],"c":0.9532,"brk":1.0577,"peak":1.2775,"avoid":0,"tags":["spike"],"src":["okx","RIVER-USDT-SWAP"]}
+{"t":1796284800000,"k":"gnew","b":"MEME","key":"MEME","tfs":["4h","1h"],"c":0.0004968,"brk":0.0004986,"peak":0.0007247,"avoid":0,"tags":["spike"],"src":["okx","MEME-USDT-SWAP"]}
+{"t":1796284800000,"k":"gplan","b":"MEME","key":"MEME","tfs":["4h"],"c":0.0004968,"brk":0.0004986,"peak":0.0007247,"lim":0.0004977,"sl":0.0006355,"qv":251257758,"push":1,"avoid":0,"tags":["spike"],"src":["okx","MEME-USDT-SWAP"]}
