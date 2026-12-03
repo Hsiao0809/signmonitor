@@ -1,3 +1,5 @@
 {"t":1796317200000,"k":"gnew","b":"STRK","key":"STRK","tfs":["1h"],"c":0.03462,"brk":0.03668,"peak":0.0404,"avoid":0,"tags":["spike"],"src":["okx","STRK-USDT-SWAP"]}
 {"t":1796317200000,"k":"gold","b":"STRK","key":"STRK","tfs":["1h"],"c":0.03462,"brk":0.03668,"peak":0.0404,"avoid":0,"tags":["spike"],"src":["okx","STRK-USDT-SWAP"]}
 {"t":1796320800000,"k":"gold","b":"QNT","key":"QNT","tfs":["1h"],"c":139.25,"brk":140.4,"peak":148.57,"avoid":1,"tags":["spike","layout","solo"],"src":["bitget","QNTUSDT"]}
+{"t":1796331600000,"k":"gnew","b":"ARQQ","key":"ARQQ","tfs":["1h"],"c":25.912,"brk":27.162,"peak":29.869,"avoid":1,"tags":["spike","layout"],"src":["bitget","ARQQUSDT"]}
+{"t":1796331600000,"k":"gold","b":"ARQQ","key":"ARQQ","tfs":["1h"],"c":25.912,"brk":28.356,"peak":29.869,"avoid":1,"tags":["spike","layout"],"src":["bitget","ARQQUSDT"]}
