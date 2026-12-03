@@ -5,3 +5,5 @@
 {"t":1796252400000,"k":"gold","b":"MARSCOIN","key":"MARSCOIN","tfs":["1h"],"c":0.04615,"brk":0.04678,"peak":0.05,"avoid":0,"tags":["spike"],"src":["bitget","MARSCOINUSDT"]}
 {"t":1796274000000,"k":"gold","b":"STONK","key":"STONK","tfs":["1h"],"c":0.06719,"brk":0.07142,"peak":0.07661,"avoid":0,"tags":["spike"],"src":["bitget","STONKUSDT"]}
 {"t":1796277600000,"k":"gold","b":"MEME","key":"MEME","tfs":["1h"],"c":0.0005201,"brk":0.0005671,"peak":0.0007247,"avoid":0,"tags":["spike"],"src":["okx","MEME-USDT-SWAP"]}
+{"t":1796281200000,"k":"gnew","b":"RIVER","key":"RIVER","tfs":["1h"],"c":0.9532,"brk":1.03,"peak":1.2775,"avoid":0,"tags":["spike"],"src":["okx","RIVER-USDT-SWAP"]}
+{"t":1796281200000,"k":"gold","b":"RIVER","key":"RIVER","tfs":["1h"],"c":0.9532,"brk":1.0577,"peak":1.2775,"avoid":0,"tags":["spike"],"src":["okx","RIVER-USDT-SWAP"]}
