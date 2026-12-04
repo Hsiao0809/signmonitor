@@ -10,3 +10,4 @@
 {"t":1796356800000,"k":"gnew","b":"STRK","key":"STRK","tfs":["4h"],"c":0.03308,"brk":0.03411,"peak":0.04418,"avoid":0,"tags":["spike"],"src":["okx","STRK-USDT-SWAP"]}
 {"t":1796356800000,"k":"gold","b":"STRK","key":"STRK","tfs":["4h"],"c":0.03308,"brk":0.03411,"peak":0.04418,"avoid":0,"tags":["spike"],"src":["okx","STRK-USDT-SWAP"]}
 {"t":1796356800000,"k":"gplan","b":"STRK","key":"STRK","tfs":["4h"],"c":0.03308,"brk":0.03411,"peak":0.04418,"lim":0.033595,"sl":0.04418,"qv":444842382,"push":1,"avoid":0,"tags":["spike"],"src":["okx","STRK-USDT-SWAP"]}
+{"t":1796360400000,"k":"gold","b":"STABLE","key":"STABLE","tfs":["4h"],"c":0.02147,"brk":0.02162,"peak":0.02416,"avoid":0,"tags":["spike"],"src":["okx","STABLE-USDT-SWAP"]}
