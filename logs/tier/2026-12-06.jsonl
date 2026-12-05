@@ -2,3 +2,4 @@
 {"time":"2026-12-06T01:00+08:00","run":"47544387776","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":1569},{"k":"rate","chars":316}],"deferred":[],"muted":[{"k":"quiet","chars":251},{"k":"pre","chars":1765}],"resonance":[],"digest":[],"pending":3}
 {"time":"2026-12-06T02:00+08:00","run":"47550212275","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":2656}],"deferred":[],"muted":[{"k":"quiet","chars":242},{"k":"pre","chars":1703}],"resonance":[],"digest":[],"pending":3}
 {"time":"2026-12-06T03:00+08:00","run":"47556126870","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":608}],"deferred":[],"muted":[{"k":"pre","chars":1806}],"resonance":[],"digest":[],"pending":3}
+{"time":"2026-12-06T04:00+08:00","run":"47561942659","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":258},{"k":"events","chars":181}],"deferred":[],"muted":[{"k":"pre","chars":1776}],"resonance":[],"digest":[],"pending":3}
