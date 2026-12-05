@@ -1,0 +1,3 @@
+{"t":1796436000000,"k":"gnew","b":"O","key":"O","tfs":["4h"],"c":0.5838,"brk":0.6124,"peak":0.6764,"avoid":0,"tags":["spike"],"src":["okx","O-USDT-SWAP"]}
+{"t":1796436000000,"k":"gold","b":"O","key":"O","tfs":["4h"],"c":0.5838,"brk":0.6176,"peak":0.6764,"avoid":0,"tags":["spike"],"src":["okx","O-USDT-SWAP"]}
+{"t":1796436000000,"k":"gplan","b":"O","key":"O","tfs":["4h"],"c":0.5838,"brk":0.6124,"peak":0.6764,"lim":0.5981,"sl":0.785,"qv":20785770,"push":1,"avoid":0,"tags":["spike"],"src":["okx","O-USDT-SWAP"]}
