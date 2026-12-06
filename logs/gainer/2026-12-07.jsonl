@@ -1,1 +1,3 @@
 {"t":1796583600000,"k":"gold","b":"STRK","key":"STRK","tfs":["1h"],"c":0.06393,"brk":0.06508,"peak":0.07275,"avoid":0,"tags":["spike"],"src":["okx","STRK-USDT-SWAP"]}
+{"t":1796590800000,"k":"gnew","b":"JELLYJELLY","key":"JELLYJELLY","tfs":["1h"],"c":0.0432,"brk":0.04323,"peak":0.04834,"avoid":0,"tags":["spike"],"src":["okx","JELLYJELLY-USDT-SWAP"]}
+{"t":1796590800000,"k":"gold","b":"JELLYJELLY","key":"JELLYJELLY","tfs":["1h"],"c":0.0432,"brk":0.04323,"peak":0.04834,"avoid":0,"tags":["spike"],"src":["okx","JELLYJELLY-USDT-SWAP"]}
