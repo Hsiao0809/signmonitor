@@ -8,3 +8,4 @@
 {"t":1796540400000,"k":"gplan","b":"MEME","key":"MEME","tfs":["4h"],"c":0.0003933,"brk":0.0003966,"peak":0.0004949,"lim":0.00039495,"sl":0.0004338,"qv":71580959,"push":1,"avoid":0,"tags":["spike"],"src":["okx","MEME-USDT-SWAP"]}
 {"t":1796544000000,"k":"gold","b":"CKB","key":"CKB","tfs":["4h"],"c":0.001578,"brk":0.001605,"peak":0.00212,"avoid":0,"tags":["spike"],"src":["bitget","CKBUSDT"]}
 {"t":1796562000000,"k":"gold","b":"1000XEC","key":"XEC","tfs":["1h"],"c":0.00508,"brk":0.005167,"peak":0.005844,"avoid":0,"tags":[],"src":["bitget","1000XECUSDT"]}
+{"t":1796565600000,"k":"gold","b":"ARX","key":"ARX","tfs":["1h"],"c":0.182,"brk":0.1857,"peak":0.1942,"avoid":0,"tags":["spike"],"src":["okx","ARX-USDT-SWAP"]}
