@@ -1,0 +1,1 @@
+{"time":"2026-12-07T00:00+08:00","run":"47669411600","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":1075},{"k":"rate","chars":314},{"k":"cross","chars":457},{"k":"events","chars":852}],"deferred":[],"muted":[{"k":"pre","chars":1772}],"resonance":[{"base":"ESP","early":["hourly"],"confirm":["cross"]}],"digest":[],"pending":3}
