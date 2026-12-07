@@ -12,3 +12,4 @@
 {"t":1796648400000,"k":"gnew","b":"SKYAI","key":"SKYAI","tfs":["1h"],"c":0.03479,"brk":0.03481,"peak":0.03786,"avoid":0,"tags":["spike"],"src":["bitget","SKYAIUSDT"]}
 {"t":1796648400000,"k":"gold","b":"SKYAI","key":"SKYAI","tfs":["1h"],"c":0.03479,"brk":0.03496,"peak":0.03786,"avoid":0,"tags":["spike"],"src":["bitget","SKYAIUSDT"]}
 {"t":1796652000000,"k":"gold","b":"PIEVERSE","key":"PIEVERSE","tfs":["1h"],"c":4.432,"brk":4.4542,"peak":4.8763,"avoid":0,"tags":["spike"],"src":["okx","PIEVERSE-USDT-SWAP"]}
+{"t":1796655600000,"k":"gnew","b":"PIEVERSE","key":"PIEVERSE","tfs":["1h"],"c":4.0409,"brk":4.36,"peak":4.8763,"avoid":0,"tags":["spike"],"src":["okx","PIEVERSE-USDT-SWAP"]}
