@@ -3,3 +3,5 @@
 {"t":1796590800000,"k":"gold","b":"JELLYJELLY","key":"JELLYJELLY","tfs":["1h"],"c":0.0432,"brk":0.04323,"peak":0.04834,"avoid":0,"tags":["spike"],"src":["okx","JELLYJELLY-USDT-SWAP"]}
 {"t":1796598000000,"k":"gnew","b":"ERA","key":"ERA","tfs":["1h"],"c":0.05251,"brk":0.05313,"peak":0.05821,"avoid":0,"tags":[],"src":["bitget","ERAUSDT"]}
 {"t":1796598000000,"k":"gold","b":"ERA","key":"ERA","tfs":["1h"],"c":0.05251,"brk":0.05313,"peak":0.05821,"avoid":0,"tags":[],"src":["bitget","ERAUSDT"]}
+{"t":1796601600000,"k":"gold","b":"POWER","key":"POWER","tfs":["1h"],"c":0.1705,"brk":0.1776,"peak":0.20665,"avoid":0,"tags":["spike"],"src":["bitget","POWERUSDT"]}
+{"t":1796601600000,"k":"gold","b":"JELLYJELLY","key":"JELLYJELLY","tfs":["4h"],"c":0.04213,"brk":0.043,"peak":0.04834,"avoid":0,"tags":["spike"],"src":["okx","JELLYJELLY-USDT-SWAP"]}
