@@ -8,3 +8,6 @@
 {"t":1796619600000,"k":"gold","b":"ERA","key":"ERA","tfs":["4h"],"c":0.05073,"brk":0.0512,"peak":0.05821,"avoid":0,"tags":["spike"],"src":["bitget","ERAUSDT"]}
 {"t":1796641200000,"k":"gold","b":"AZTEC","key":"AZTEC","tfs":["1h"],"c":0.010479,"brk":0.011,"peak":0.011962,"avoid":0,"tags":["spike"],"src":["okx","AZTEC-USDT-SWAP"]}
 {"t":1796644800000,"k":"gnew","b":"AZTEC","key":"AZTEC","tfs":["1h"],"c":0.009988,"brk":0.010287,"peak":0.011962,"avoid":0,"tags":["spike"],"src":["okx","AZTEC-USDT-SWAP"]}
+{"t":1796648400000,"k":"gold","b":"POWER","key":"POWER","tfs":["1h"],"c":0.16311,"brk":0.16448,"peak":0.21964,"avoid":0,"tags":["spike"],"src":["bitget","POWERUSDT"]}
+{"t":1796648400000,"k":"gnew","b":"SKYAI","key":"SKYAI","tfs":["1h"],"c":0.03479,"brk":0.03481,"peak":0.03786,"avoid":0,"tags":["spike"],"src":["bitget","SKYAIUSDT"]}
+{"t":1796648400000,"k":"gold","b":"SKYAI","key":"SKYAI","tfs":["1h"],"c":0.03479,"brk":0.03496,"peak":0.03786,"avoid":0,"tags":["spike"],"src":["bitget","SKYAIUSDT"]}
