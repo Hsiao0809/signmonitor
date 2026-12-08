@@ -1,1 +1,6 @@
 {"t":1796749200000,"k":"gold","b":"RIVER","key":"RIVER","tfs":["1h"],"c":0.6724,"brk":0.674,"peak":0.7414,"avoid":0,"tags":["spike"],"src":["okx","RIVER-USDT-SWAP"]}
+{"t":1796763600000,"k":"gnew","b":"TRUST","key":"TRUST","tfs":["1h"],"c":0.06853,"brk":0.07008,"peak":0.07414,"avoid":0,"tags":["spike"],"src":["okx","TRUST-USDT-SWAP"]}
+{"t":1796763600000,"k":"gold","b":"TRUST","key":"TRUST","tfs":["1h"],"c":0.06853,"brk":0.07008,"peak":0.07414,"avoid":0,"tags":["spike"],"src":["okx","TRUST-USDT-SWAP"]}
+{"t":1796763600000,"k":"gnew","b":"ZETA","key":"ZETA","tfs":["4h"],"c":0.05166,"brk":0.06077,"peak":0.096,"avoid":0,"tags":["spike","solo"],"src":["bitget","ZETAUSDT"]}
+{"t":1796763600000,"k":"gold","b":"ZETA","key":"ZETA","tfs":["4h"],"c":0.05166,"brk":0.06077,"peak":0.096,"avoid":0,"tags":["spike","solo"],"src":["bitget","ZETAUSDT"]}
+{"t":1796763600000,"k":"gplan","b":"ZETA","key":"ZETA","tfs":["4h"],"c":0.05166,"brk":0.06077,"peak":0.096,"lim":0.056215,"sl":0.096,"qv":374329263,"push":1,"avoid":0,"tags":["spike","solo"],"src":["bitget","ZETAUSDT"]}
