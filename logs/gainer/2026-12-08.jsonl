@@ -1,3 +1,4 @@
 {"t":1796659200000,"k":"gold","b":"ZETA","key":"ZETA","tfs":["1h"],"c":0.04174,"brk":0.04347,"peak":0.05634,"avoid":0,"tags":["spike"],"src":["bitget","ZETAUSDT"]}
 {"t":1796659200000,"k":"gold","b":"AZTEC","key":"AZTEC","tfs":["4h"],"c":0.009122,"brk":0.009857,"peak":0.011962,"avoid":0,"tags":["spike"],"src":["okx","AZTEC-USDT-SWAP"]}
 {"t":1796680800000,"k":"gnew","b":"ZETA","key":"ZETA","tfs":["1h"],"c":0.05088,"brk":0.0518,"peak":0.06058,"avoid":0,"tags":["spike"],"src":["bitget","ZETAUSDT"]}
+{"t":1796691600000,"k":"gold","b":"SKYAI","key":"SKYAI","tfs":["1h"],"c":0.03712,"brk":0.03718,"peak":0.04078,"avoid":0,"tags":["spike"],"src":["bitget","SKYAIUSDT"]}
