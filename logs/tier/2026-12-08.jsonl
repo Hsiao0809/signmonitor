@@ -6,3 +6,4 @@
 {"time":"2026-12-08T05:00+08:00","run":"47916108201","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":565}],"deferred":[],"muted":[{"k":"quiet","chars":387},{"k":"pre","chars":1717}],"resonance":[],"digest":[],"pending":3}
 {"time":"2026-12-08T06:00+08:00","run":"47927497295","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":346}],"deferred":[],"muted":[{"k":"quiet","chars":237},{"k":"pre","chars":1757}],"resonance":[],"digest":[],"pending":3}
 {"time":"2026-12-08T07:00+08:00","run":"47938380147","mode":"tiered","sent":"tiered","immediate":[],"deferred":[],"muted":[{"k":"pre","chars":1580}],"resonance":[],"digest":[],"pending":3}
+{"time":"2026-12-08T08:00+08:00","run":"47948279596","mode":"tiered","sent":"tiered","immediate":[{"k":"rate","chars":317}],"deferred":[],"muted":[{"k":"pre","chars":1730}],"resonance":[],"digest":[],"pending":3}
