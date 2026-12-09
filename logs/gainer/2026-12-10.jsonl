@@ -1,3 +1,4 @@
 {"t":1796835600000,"k":"gold","b":"IOTX","key":"IOTX","tfs":["1h"],"c":0.004083,"brk":0.00419,"peak":0.004683,"avoid":0,"tags":["spike"],"src":["bitget","IOTXUSDT"]}
 {"t":1796839200000,"k":"gold","b":"AVAV","key":"AVAV","tfs":["1h"],"c":134.36,"brk":135.72,"peak":142.95,"avoid":1,"tags":["spike","layout"],"src":["bitget","AVAVUSDT"]}
 {"t":1796846400000,"k":"gold","b":"ALLO","key":"ALLO","tfs":["1h"],"c":0.16587,"brk":0.17807,"peak":0.19404,"avoid":1,"tags":["spike","wake"],"src":["okx","ALLO-USDT-SWAP"]}
+{"t":1796853600000,"k":"gnew","b":"ALLO","key":"ALLO","tfs":["1h"],"c":0.16199,"brk":0.16279,"peak":0.19404,"avoid":1,"tags":["spike","wake"],"src":["okx","ALLO-USDT-SWAP"]}
