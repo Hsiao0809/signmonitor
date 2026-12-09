@@ -7,3 +7,6 @@
 {"t":1796785200000,"k":"gold","b":"RLS","key":"RLS","tfs":["1h"],"c":0.0010936,"brk":0.00117,"peak":0.0012893,"avoid":0,"tags":["spike"],"src":["okx","RLS-USDT-SWAP"]}
 {"t":1796814000000,"k":"gold","b":"KAT","key":"KAT","tfs":["1h"],"c":0.002842,"brk":0.002886,"peak":0.003198,"avoid":0,"tags":["spike"],"src":["okx","KAT-USDT-SWAP"]}
 {"t":1796821200000,"k":"gold","b":"EDEN","key":"EDEN","tfs":["1h"],"c":0.12142,"brk":0.12172,"peak":0.14749,"avoid":0,"tags":["spike"],"src":["okx","EDEN-USDT-SWAP"]}
+{"t":1796828400000,"k":"gnew","b":"AVAV","key":"AVAV","tfs":["4h"],"c":120.52,"brk":120.67,"peak":122.89,"avoid":1,"tags":["spike","layout"],"src":["bitget","AVAVUSDT"]}
+{"t":1796828400000,"k":"gold","b":"AVAV","key":"AVAV","tfs":["4h"],"c":120.52,"brk":120.67,"peak":122.89,"avoid":1,"tags":["spike","layout"],"src":["bitget","AVAVUSDT"]}
+{"t":1796828400000,"k":"gplan","b":"AVAV","key":"AVAV","tfs":["4h"],"c":120.52,"brk":120.67,"peak":122.89,"lim":120.595,"sl":142.95,"qv":673693,"push":0,"avoid":1,"tags":["spike","layout"],"src":["bitget","AVAVUSDT"]}
