@@ -6,3 +6,4 @@
 {"t":1796763600000,"k":"gplan","b":"ZETA","key":"ZETA","tfs":["4h"],"c":0.05166,"brk":0.06077,"peak":0.096,"lim":0.056215,"sl":0.096,"qv":374329263,"push":1,"avoid":0,"tags":["spike","solo"],"src":["bitget","ZETAUSDT"]}
 {"t":1796785200000,"k":"gold","b":"RLS","key":"RLS","tfs":["1h"],"c":0.0010936,"brk":0.00117,"peak":0.0012893,"avoid":0,"tags":["spike"],"src":["okx","RLS-USDT-SWAP"]}
 {"t":1796814000000,"k":"gold","b":"KAT","key":"KAT","tfs":["1h"],"c":0.002842,"brk":0.002886,"peak":0.003198,"avoid":0,"tags":["spike"],"src":["okx","KAT-USDT-SWAP"]}
+{"t":1796821200000,"k":"gold","b":"EDEN","key":"EDEN","tfs":["1h"],"c":0.12142,"brk":0.12172,"peak":0.14749,"avoid":0,"tags":["spike"],"src":["okx","EDEN-USDT-SWAP"]}
