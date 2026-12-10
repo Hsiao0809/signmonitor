@@ -9,3 +9,5 @@
 {"t":1796889600000,"k":"gold","b":"IOTX","key":"IOTX","tfs":["1h"],"c":0.003827,"brk":0.004007,"peak":0.004683,"avoid":0,"tags":["spike"],"src":["bitget","IOTXUSDT"]}
 {"t":1796893200000,"k":"gold","b":"BTW","key":"BTW","tfs":["1h"],"c":2.3538,"brk":2.3706,"peak":2.4496,"avoid":0,"tags":["spike"],"src":["okx","BTW-USDT-SWAP"]}
 {"t":1796896800000,"k":"gnew","b":"BTW","key":"BTW","tfs":["1h"],"c":2.3031,"brk":2.3086,"peak":2.4496,"avoid":0,"tags":["spike"],"src":["okx","BTW-USDT-SWAP"]}
+{"t":1796911200000,"k":"gnew","b":"UMA","key":"UMA","tfs":["1h"],"c":0.2586,"brk":0.276,"peak":0.3259,"avoid":0,"tags":["spike"],"src":["okx","UMA-USDT-SWAP"]}
+{"t":1796911200000,"k":"gold","b":"UMA","key":"UMA","tfs":["1h"],"c":0.2586,"brk":0.276,"peak":0.3259,"avoid":0,"tags":["spike"],"src":["okx","UMA-USDT-SWAP"]}
