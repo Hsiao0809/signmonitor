@@ -8,3 +8,4 @@
 {"t":1796875200000,"k":"gplan","b":"ALLO","key":"ALLO","tfs":["4h"],"c":0.14192,"brk":0.15487,"peak":0.19404,"lim":0.148395,"sl":0.19404,"qv":111156989,"push":0,"avoid":1,"tags":["spike","wake"],"src":["okx","ALLO-USDT-SWAP"]}
 {"t":1796889600000,"k":"gold","b":"IOTX","key":"IOTX","tfs":["1h"],"c":0.003827,"brk":0.004007,"peak":0.004683,"avoid":0,"tags":["spike"],"src":["bitget","IOTXUSDT"]}
 {"t":1796893200000,"k":"gold","b":"BTW","key":"BTW","tfs":["1h"],"c":2.3538,"brk":2.3706,"peak":2.4496,"avoid":0,"tags":["spike"],"src":["okx","BTW-USDT-SWAP"]}
+{"t":1796896800000,"k":"gnew","b":"BTW","key":"BTW","tfs":["1h"],"c":2.3031,"brk":2.3086,"peak":2.4496,"avoid":0,"tags":["spike"],"src":["okx","BTW-USDT-SWAP"]}
