@@ -14,3 +14,6 @@
 {"t":1796976000000,"k":"gold","b":"SHELL","key":"SHELL","tfs":["4h"],"c":0.03463,"brk":0.03515,"peak":0.04193,"avoid":0,"tags":["spike"],"src":["okx","SHELL-USDT-SWAP"]}
 {"t":1796976000000,"k":"gplan","b":"SHELL","key":"SHELL","tfs":["4h"],"c":0.03463,"brk":0.03515,"peak":0.04193,"lim":0.03489,"sl":0.04193,"qv":39350266,"push":1,"avoid":0,"tags":["spike"],"src":["okx","SHELL-USDT-SWAP"]}
 {"t":1796994000000,"k":"gold","b":"AT","key":"AT","tfs":["1h"],"c":0.14147,"brk":0.14201,"peak":0.15714,"avoid":0,"tags":["spike"],"src":["okx","AT-USDT-SWAP"]}
+{"t":1796997600000,"k":"gold","b":"EVAA","key":"EVAA","tfs":["1h"],"c":0.6424,"brk":0.6527,"peak":0.8139,"avoid":0,"tags":["spike"],"src":["bitget","EVAAUSDT"]}
+{"t":1796997600000,"k":"gnew","b":"BTW","key":"BTW","tfs":["1h"],"c":3.878,"brk":3.9657,"peak":4.3775,"avoid":0,"tags":["spike"],"src":["okx","BTW-USDT-SWAP"]}
+{"t":1796997600000,"k":"gold","b":"BTW","key":"BTW","tfs":["1h"],"c":3.878,"brk":3.9768,"peak":4.3775,"avoid":0,"tags":["spike"],"src":["okx","BTW-USDT-SWAP"]}
