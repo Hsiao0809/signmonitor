@@ -1,3 +1,6 @@
 {"t":1797004800000,"k":"gold","b":"BARD","key":"BARD","tfs":["1h"],"c":0.07003,"brk":0.07108,"peak":0.08279,"avoid":0,"tags":["spike"],"src":["okx","BARD-USDT-SWAP"]}
 {"t":1797015600000,"k":"gold","b":"MINIMAX","key":"MINIMAX","tfs":["1h"],"c":31.57,"brk":31.74,"peak":32.35,"avoid":1,"tags":["spike","layout"],"src":["okx","MINIMAX-USDT-SWAP"]}
 {"t":1797015600000,"k":"gold","b":"MINIMAXHKD","key":"MINIMAXHKD","tfs":["1h"],"c":247.13,"brk":248.35,"peak":252.64,"avoid":0,"tags":["spike"],"src":["bitget","MINIMAXHKDUSDT"]}
+{"t":1797019200000,"k":"gold","b":"CYPH","key":"CYPH","tfs":["1h"],"c":10.0034,"brk":10.0696,"peak":11.7576,"avoid":0,"tags":["spike","solo"],"src":["bitget","CYPHUSDT"]}
+{"t":1797019200000,"k":"gold","b":"RIVER","key":"RIVER","tfs":["1h"],"c":0.9398,"brk":0.9482,"peak":1.1364,"avoid":0,"tags":["spike"],"src":["okx","RIVER-USDT-SWAP"]}
+{"t":1797019200000,"k":"gold","b":"CAP","key":"CAP","tfs":["1h"],"c":0.13188,"brk":0.13532,"peak":0.14666,"avoid":1,"tags":["spike","wake"],"src":["okx","CAP-USDT-SWAP"]}
