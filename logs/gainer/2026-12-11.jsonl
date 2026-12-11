@@ -1,3 +1,6 @@
 {"t":1796929200000,"k":"gold","b":"SHELL","key":"SHELL","tfs":["1h"],"c":0.0332,"brk":0.03323,"peak":0.03671,"avoid":0,"tags":["spike"],"src":["okx","SHELL-USDT-SWAP"]}
 {"t":1796929200000,"k":"gold","b":"POWER","key":"POWER","tfs":["4h"],"c":0.07165,"brk":0.07704,"peak":0.12908,"avoid":0,"tags":["spike"],"src":["bitget","POWERUSDT"]}
 {"t":1796950800000,"k":"gnew","b":"SHELL","key":"SHELL","tfs":["1h"],"c":0.03697,"brk":0.03865,"peak":0.04193,"avoid":0,"tags":["spike"],"src":["okx","SHELL-USDT-SWAP"]}
+{"t":1796954400000,"k":"gnew","b":"CYPH","key":"CYPH","tfs":["4h"],"c":1.1739,"brk":1.1795,"peak":1.4861,"avoid":0,"tags":["spike","solo"],"src":["bitget","CYPHUSDT"]}
+{"t":1796954400000,"k":"gold","b":"CYPH","key":"CYPH","tfs":["4h"],"c":1.1739,"brk":1.1933,"peak":1.4861,"avoid":0,"tags":["spike","solo"],"src":["bitget","CYPHUSDT"]}
+{"t":1796954400000,"k":"gplan","b":"CYPH","key":"CYPH","tfs":["4h"],"c":1.1739,"brk":1.1795,"peak":1.4861,"lim":1.1767,"sl":11.7576,"qv":1155700,"push":0,"avoid":0,"tags":["spike","solo"],"src":["bitget","CYPHUSDT"]}
