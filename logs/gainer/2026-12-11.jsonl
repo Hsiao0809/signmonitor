@@ -8,3 +8,8 @@
 {"t":1796968800000,"k":"gnew","b":"AT","key":"AT","tfs":["4h"],"c":0.04073,"brk":0.04095,"peak":0.04614,"avoid":0,"tags":[],"src":["okx","AT-USDT-SWAP"]}
 {"t":1796968800000,"k":"gold","b":"AT","key":"AT","tfs":["4h"],"c":0.04073,"brk":0.04129,"peak":0.04614,"avoid":0,"tags":[],"src":["okx","AT-USDT-SWAP"]}
 {"t":1796972400000,"k":"gplan","b":"AT","key":"AT","tfs":["4h"],"c":0.04073,"brk":0.04095,"peak":0.04614,"lim":0.04084,"sl":0.08668,"qv":13966691,"push":0,"avoid":0,"tags":["spike"],"src":["okx","AT-USDT-SWAP"]}
+{"t":1796976000000,"k":"gnew","b":"CYPH","key":"CYPH","tfs":["1h"],"c":10.7558,"brk":10.9468,"peak":11.7576,"avoid":0,"tags":["spike","solo"],"src":["bitget","CYPHUSDT"]}
+{"t":1796976000000,"k":"gold","b":"CYPH","key":"CYPH","tfs":["1h"],"c":10.7558,"brk":10.9468,"peak":11.7576,"avoid":0,"tags":["spike","solo"],"src":["bitget","CYPHUSDT"]}
+{"t":1796976000000,"k":"gnew","b":"SHELL","key":"SHELL","tfs":["4h"],"c":0.03463,"brk":0.03515,"peak":0.04193,"avoid":0,"tags":["spike"],"src":["okx","SHELL-USDT-SWAP"]}
+{"t":1796976000000,"k":"gold","b":"SHELL","key":"SHELL","tfs":["4h"],"c":0.03463,"brk":0.03515,"peak":0.04193,"avoid":0,"tags":["spike"],"src":["okx","SHELL-USDT-SWAP"]}
+{"t":1796976000000,"k":"gplan","b":"SHELL","key":"SHELL","tfs":["4h"],"c":0.03463,"brk":0.03515,"peak":0.04193,"lim":0.03489,"sl":0.04193,"qv":39350266,"push":1,"avoid":0,"tags":["spike"],"src":["okx","SHELL-USDT-SWAP"]}
