@@ -7,3 +7,4 @@
 {"t":1796965200000,"k":"gold","b":"POWER","key":"POWER","tfs":["1h"],"c":0.12803,"brk":0.13312,"peak":0.14254,"avoid":0,"tags":["spike"],"src":["bitget","POWERUSDT"]}
 {"t":1796968800000,"k":"gnew","b":"AT","key":"AT","tfs":["4h"],"c":0.04073,"brk":0.04095,"peak":0.04614,"avoid":0,"tags":[],"src":["okx","AT-USDT-SWAP"]}
 {"t":1796968800000,"k":"gold","b":"AT","key":"AT","tfs":["4h"],"c":0.04073,"brk":0.04129,"peak":0.04614,"avoid":0,"tags":[],"src":["okx","AT-USDT-SWAP"]}
+{"t":1796972400000,"k":"gplan","b":"AT","key":"AT","tfs":["4h"],"c":0.04073,"brk":0.04095,"peak":0.04614,"lim":0.04084,"sl":0.08668,"qv":13966691,"push":0,"avoid":0,"tags":["spike"],"src":["okx","AT-USDT-SWAP"]}
