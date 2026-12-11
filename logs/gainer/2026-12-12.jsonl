@@ -1,1 +1,3 @@
 {"t":1797004800000,"k":"gold","b":"BARD","key":"BARD","tfs":["1h"],"c":0.07003,"brk":0.07108,"peak":0.08279,"avoid":0,"tags":["spike"],"src":["okx","BARD-USDT-SWAP"]}
+{"t":1797015600000,"k":"gold","b":"MINIMAX","key":"MINIMAX","tfs":["1h"],"c":31.57,"brk":31.74,"peak":32.35,"avoid":1,"tags":["spike","layout"],"src":["okx","MINIMAX-USDT-SWAP"]}
+{"t":1797015600000,"k":"gold","b":"MINIMAXHKD","key":"MINIMAXHKD","tfs":["1h"],"c":247.13,"brk":248.35,"peak":252.64,"avoid":0,"tags":["spike"],"src":["bitget","MINIMAXHKDUSDT"]}
