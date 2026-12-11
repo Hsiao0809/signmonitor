@@ -13,3 +13,4 @@
 {"t":1796976000000,"k":"gnew","b":"SHELL","key":"SHELL","tfs":["4h"],"c":0.03463,"brk":0.03515,"peak":0.04193,"avoid":0,"tags":["spike"],"src":["okx","SHELL-USDT-SWAP"]}
 {"t":1796976000000,"k":"gold","b":"SHELL","key":"SHELL","tfs":["4h"],"c":0.03463,"brk":0.03515,"peak":0.04193,"avoid":0,"tags":["spike"],"src":["okx","SHELL-USDT-SWAP"]}
 {"t":1796976000000,"k":"gplan","b":"SHELL","key":"SHELL","tfs":["4h"],"c":0.03463,"brk":0.03515,"peak":0.04193,"lim":0.03489,"sl":0.04193,"qv":39350266,"push":1,"avoid":0,"tags":["spike"],"src":["okx","SHELL-USDT-SWAP"]}
+{"t":1796994000000,"k":"gold","b":"AT","key":"AT","tfs":["1h"],"c":0.14147,"brk":0.14201,"peak":0.15714,"avoid":0,"tags":["spike"],"src":["okx","AT-USDT-SWAP"]}
