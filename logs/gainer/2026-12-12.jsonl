@@ -8,3 +8,4 @@
 {"t":1797037200000,"k":"gnew","b":"BABY","key":"BABY","tfs":["4h"],"c":0.005531,"brk":0.005545,"peak":0.007188,"avoid":0,"tags":["spike"],"src":["okx","BABY-USDT-SWAP"]}
 {"t":1797037200000,"k":"gold","b":"BABY","key":"BABY","tfs":["4h"],"c":0.005531,"brk":0.005565,"peak":0.007188,"avoid":0,"tags":["spike"],"src":["okx","BABY-USDT-SWAP"]}
 {"t":1797037200000,"k":"gplan","b":"BABY","key":"BABY","tfs":["4h"],"c":0.005531,"brk":0.005545,"peak":0.007188,"lim":0.005538,"sl":0.006046,"qv":16254819,"push":1,"avoid":0,"tags":["spike"],"src":["okx","BABY-USDT-SWAP"]}
+{"t":1797048000000,"k":"gold","b":"BARD","key":"BARD","tfs":["4h"],"c":0.07184,"brk":0.07216,"peak":0.08279,"avoid":0,"tags":["spike"],"src":["okx","BARD-USDT-SWAP"]}
