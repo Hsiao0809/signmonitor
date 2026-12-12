@@ -9,3 +9,6 @@
 {"t":1797037200000,"k":"gold","b":"BABY","key":"BABY","tfs":["4h"],"c":0.005531,"brk":0.005565,"peak":0.007188,"avoid":0,"tags":["spike"],"src":["okx","BABY-USDT-SWAP"]}
 {"t":1797037200000,"k":"gplan","b":"BABY","key":"BABY","tfs":["4h"],"c":0.005531,"brk":0.005545,"peak":0.007188,"lim":0.005538,"sl":0.006046,"qv":16254819,"push":1,"avoid":0,"tags":["spike"],"src":["okx","BABY-USDT-SWAP"]}
 {"t":1797048000000,"k":"gold","b":"BARD","key":"BARD","tfs":["4h"],"c":0.07184,"brk":0.07216,"peak":0.08279,"avoid":0,"tags":["spike"],"src":["okx","BARD-USDT-SWAP"]}
+{"t":1797084000000,"k":"gold","b":"DYM","key":"DYM","tfs":["4h"],"c":0.00869,"brk":0.0087,"peak":0.00918,"avoid":0,"tags":[],"src":["bitget","DYMUSDT"]}
+{"t":1797084000000,"k":"gnew","b":"RIVER","key":"RIVER","tfs":["1h"],"c":1.1829,"brk":1.1866,"peak":1.2977,"avoid":0,"tags":["spike"],"src":["okx","RIVER-USDT-SWAP"]}
+{"t":1797084000000,"k":"gold","b":"RIVER","key":"RIVER","tfs":["1h"],"c":1.1829,"brk":1.1866,"peak":1.2977,"avoid":0,"tags":["spike"],"src":["okx","RIVER-USDT-SWAP"]}
