@@ -1,1 +1,4 @@
 {"t":1797195600000,"k":"gold","b":"1000000MOG","key":"MOG","tfs":["1h"],"c":0.0586,"brk":0.0598,"peak":0.0639,"avoid":0,"tags":["spike"],"src":["bitget","1000000MOGUSDT"]}
+{"t":1797199200000,"k":"gnew","b":"ICNT","key":"ICNT","tfs":["1h"],"c":0.3476,"brk":0.3481,"peak":0.3661,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
+{"t":1797199200000,"k":"gold","b":"ICNT","key":"ICNT","tfs":["1h"],"c":0.3476,"brk":0.3493,"peak":0.3661,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
+{"t":1797199200000,"k":"gold","b":"NES","key":"NES","tfs":["4h"],"c":0.0822,"brk":0.0825,"peak":0.1097,"avoid":0,"tags":["spike"],"src":["okx","NES-USDT-SWAP"]}
