@@ -2,3 +2,8 @@
 {"t":1797199200000,"k":"gnew","b":"ICNT","key":"ICNT","tfs":["1h"],"c":0.3476,"brk":0.3481,"peak":0.3661,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
 {"t":1797199200000,"k":"gold","b":"ICNT","key":"ICNT","tfs":["1h"],"c":0.3476,"brk":0.3493,"peak":0.3661,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
 {"t":1797199200000,"k":"gold","b":"NES","key":"NES","tfs":["4h"],"c":0.0822,"brk":0.0825,"peak":0.1097,"avoid":0,"tags":["spike"],"src":["okx","NES-USDT-SWAP"]}
+{"t":1797224400000,"k":"gnew","b":"TAIKO","key":"TAIKO","tfs":["1h"],"c":0.06728,"brk":0.06758,"peak":0.08435,"avoid":0,"tags":["spike"],"src":["bitget","TAIKOUSDT"]}
+{"t":1797224400000,"k":"gold","b":"TAIKO","key":"TAIKO","tfs":["1h"],"c":0.06728,"brk":0.06758,"peak":0.08435,"avoid":0,"tags":["spike"],"src":["bitget","TAIKOUSDT"]}
+{"t":1797224400000,"k":"gnew","b":"ICNT","key":"ICNT","tfs":["4h"],"c":0.332,"brk":0.3437,"peak":0.3661,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
+{"t":1797224400000,"k":"gold","b":"ICNT","key":"ICNT","tfs":["4h"],"c":0.332,"brk":0.3437,"peak":0.3661,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
+{"t":1797224400000,"k":"gplan","b":"ICNT","key":"ICNT","tfs":["4h"],"c":0.332,"brk":0.3437,"peak":0.3661,"lim":0.33785,"sl":0.3661,"qv":40510564,"push":1,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
