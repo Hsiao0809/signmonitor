@@ -9,3 +9,6 @@
 {"t":1797224400000,"k":"gplan","b":"ICNT","key":"ICNT","tfs":["4h"],"c":0.332,"brk":0.3437,"peak":0.3661,"lim":0.33785,"sl":0.3661,"qv":40510564,"push":1,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
 {"t":1797242400000,"k":"gnew","b":"SAPIEN","key":"SAPIEN","tfs":["1h"],"c":0.04405,"brk":0.04526,"peak":0.05119,"avoid":0,"tags":["spike"],"src":["okx","SAPIEN-USDT-SWAP"]}
 {"t":1797242400000,"k":"gold","b":"SAPIEN","key":"SAPIEN","tfs":["1h"],"c":0.04405,"brk":0.04526,"peak":0.05119,"avoid":0,"tags":["spike"],"src":["okx","SAPIEN-USDT-SWAP"]}
+{"t":1797249600000,"k":"gnew","b":"TAIKO","key":"TAIKO","tfs":["4h"],"c":0.06416,"brk":0.06524,"peak":0.08435,"avoid":0,"tags":["spike"],"src":["bitget","TAIKOUSDT"]}
+{"t":1797249600000,"k":"gold","b":"TAIKO","key":"TAIKO","tfs":["4h"],"c":0.06416,"brk":0.06524,"peak":0.08435,"avoid":0,"tags":["spike"],"src":["bitget","TAIKOUSDT"]}
+{"t":1797249600000,"k":"gplan","b":"TAIKO","key":"TAIKO","tfs":["4h"],"c":0.06416,"brk":0.06524,"peak":0.08435,"lim":0.0647,"sl":0.08435,"qv":58780483,"push":1,"avoid":0,"tags":["spike"],"src":["bitget","TAIKOUSDT"]}
