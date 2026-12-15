@@ -1,0 +1,1 @@
+{"time":"2026-12-16T00:00+08:00","run":"49581320484","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":3434},{"k":"cross","chars":716},{"k":"events","chars":1543}],"deferred":[],"muted":[{"k":"quiet","chars":667},{"k":"pre","chars":1684}],"resonance":[],"digest":[],"pending":3}
