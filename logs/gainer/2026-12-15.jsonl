@@ -5,3 +5,4 @@
 {"t":1797292800000,"k":"gnew","b":"CFG","key":"CFG","tfs":["4h"],"c":0.04509,"brk":0.04629,"peak":0.04812,"avoid":0,"tags":[],"src":["bitget","CFGUSDT"]}
 {"t":1797292800000,"k":"gold","b":"CFG","key":"CFG","tfs":["4h"],"c":0.04509,"brk":0.04629,"peak":0.04812,"avoid":0,"tags":[],"src":["bitget","CFGUSDT"]}
 {"t":1797314400000,"k":"gold","b":"ICNT","key":"ICNT","tfs":["1h"],"c":0.4437,"brk":0.4441,"peak":0.4618,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
+{"t":1797325200000,"k":"gold","b":"BR","key":"BR","tfs":["1h"],"c":0.34956,"brk":0.37198,"peak":0.41962,"avoid":0,"tags":["spike"],"src":["bitget","BRUSDT"]}
