@@ -1,3 +1,4 @@
 {"t":1797375600000,"k":"gold","b":"ARK","key":"ARK","tfs":["1h"],"c":0.1449,"brk":0.1458,"peak":0.1612,"avoid":0,"tags":["spike"],"src":["bitget","ARKUSDT"]}
 {"t":1797404400000,"k":"gold","b":"ARK","key":"ARK","tfs":["4h"],"c":0.1325,"brk":0.1383,"peak":0.1612,"avoid":0,"tags":["spike"],"src":["bitget","ARKUSDT"]}
 {"t":1797422400000,"k":"gold","b":"POWER","key":"POWER","tfs":["1h"],"c":0.16953,"brk":0.18091,"peak":0.22368,"avoid":0,"tags":["spike"],"src":["bitget","POWERUSDT"]}
+{"t":1797426000000,"k":"gnew","b":"POWER","key":"POWER","tfs":["1h"],"c":0.1533,"brk":0.15368,"peak":0.22368,"avoid":0,"tags":["spike"],"src":["bitget","POWERUSDT"]}
