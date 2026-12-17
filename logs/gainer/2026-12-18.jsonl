@@ -2,3 +2,5 @@
 {"t":1797523200000,"k":"gplan","b":"NOT","key":"NOT","tfs":["4h"],"c":0.0003187,"brk":0.0003268,"peak":0.0004688,"lim":0.00032275,"sl":0.0004688,"qv":90601323,"push":1,"avoid":0,"tags":["spike"],"src":["okx","NOT-USDT-SWAP"]}
 {"t":1797523200000,"k":"gnew","b":"AEON","key":"AEON","tfs":["1h"],"c":0.0158,"brk":0.01588,"peak":0.01795,"avoid":0,"tags":["spike"],"src":["okx","AEON-USDT-SWAP"]}
 {"t":1797523200000,"k":"gold","b":"AEON","key":"AEON","tfs":["1h"],"c":0.0158,"brk":0.01588,"peak":0.01795,"avoid":0,"tags":["spike"],"src":["okx","AEON-USDT-SWAP"]}
+{"t":1797544800000,"k":"gnew","b":"INIT","key":"INIT","tfs":["1h"],"c":0.23532,"brk":0.23975,"peak":0.24732,"avoid":0,"tags":["spike"],"src":["okx","INIT-USDT-SWAP"]}
+{"t":1797544800000,"k":"gold","b":"INIT","key":"INIT","tfs":["1h"],"c":0.23532,"brk":0.23975,"peak":0.24732,"avoid":0,"tags":["spike"],"src":["okx","INIT-USDT-SWAP"]}
