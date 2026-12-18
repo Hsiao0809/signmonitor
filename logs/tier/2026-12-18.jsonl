@@ -7,3 +7,4 @@
 {"time":"2026-12-18T05:31+08:00","run":"50162370549","mode":"tiered","sent":"tiered","immediate":[],"deferred":[],"muted":[],"resonance":[],"digest":[],"pending":3}
 {"time":"2026-12-18T06:00+08:00","run":"50166170974","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":3541}],"deferred":[],"muted":[{"k":"pre","chars":1732}],"resonance":[],"digest":[],"pending":3}
 {"time":"2026-12-18T07:00+08:00","run":"50177082267","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":588}],"deferred":[],"muted":[{"k":"quiet","chars":246},{"k":"pre","chars":1824}],"resonance":[],"digest":[],"pending":3}
+{"time":"2026-12-18T08:00+08:00","run":"50186903165","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":737},{"k":"events","chars":174}],"deferred":[],"muted":[{"k":"pre","chars":1726}],"resonance":[],"digest":[],"pending":3}
