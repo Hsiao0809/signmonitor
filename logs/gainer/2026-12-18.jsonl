@@ -6,3 +6,4 @@
 {"t":1797544800000,"k":"gold","b":"INIT","key":"INIT","tfs":["1h"],"c":0.23532,"brk":0.23975,"peak":0.24732,"avoid":0,"tags":["spike"],"src":["okx","INIT-USDT-SWAP"]}
 {"t":1797548400000,"k":"gold","b":"NOT","key":"NOT","tfs":["1h"],"c":0.0003155,"brk":0.0003231,"peak":0.0004688,"avoid":0,"tags":["spike"],"src":["okx","NOT-USDT-SWAP"]}
 {"t":1797552000000,"k":"gnew","b":"NOT","key":"NOT","tfs":["1h"],"c":0.0003013,"brk":0.0003091,"peak":0.0004688,"avoid":0,"tags":["spike"],"src":["okx","NOT-USDT-SWAP"]}
+{"t":1797580800000,"k":"gold","b":"BLESS","key":"BLESS","tfs":["1h"],"c":0.011188,"brk":0.011514,"peak":0.01294,"avoid":0,"tags":["spike"],"src":["bitget","BLESSUSDT"]}
