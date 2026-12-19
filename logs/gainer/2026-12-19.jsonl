@@ -1,3 +1,5 @@
 {"t":1797616800000,"k":"gold","b":"LISTA","key":"LISTA","tfs":["1h"],"c":0.12238,"brk":0.12728,"peak":0.13887,"avoid":0,"tags":["spike"],"src":["bitget","LISTAUSDT"]}
 {"t":1797620400000,"k":"gnew","b":"EDEN","key":"EDEN","tfs":["1h"],"c":0.07881,"brk":0.08041,"peak":0.09548,"avoid":0,"tags":["spike"],"src":["okx","EDEN-USDT-SWAP"]}
 {"t":1797620400000,"k":"gold","b":"EDEN","key":"EDEN","tfs":["1h"],"c":0.07881,"brk":0.08041,"peak":0.09548,"avoid":0,"tags":["spike"],"src":["okx","EDEN-USDT-SWAP"]}
+{"t":1797663600000,"k":"gnew","b":"EDEN","key":"EDEN","tfs":["4h"],"c":0.07283,"brk":0.07426,"peak":0.09548,"avoid":0,"tags":["spike"],"src":["okx","EDEN-USDT-SWAP"]}
+{"t":1797663600000,"k":"gold","b":"EDEN","key":"EDEN","tfs":["4h"],"c":0.07283,"brk":0.07426,"peak":0.09548,"avoid":0,"tags":["spike"],"src":["okx","EDEN-USDT-SWAP"]}
