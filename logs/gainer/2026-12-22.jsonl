@@ -1,0 +1,2 @@
+{"model":2,"cat":"crypto","conflict":false,"observed":1797879684180,"paper":1,"t":1797879600000,"k":"gnew","b":"HOME","key":"HOME","tfs":["1h"],"c":0.006923,"brk":0.006968,"peak":0.008135,"avoid":0,"tags":["spike"],"src":["okx","HOME-USDT-SWAP"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1797879684180,"paper":1,"t":1797879600000,"k":"gold","b":"HOME","key":"HOME","tfs":["1h"],"c":0.006923,"brk":0.007286,"peak":0.008135,"avoid":0,"tags":["spike"],"src":["okx","HOME-USDT-SWAP"]}
