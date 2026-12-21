@@ -284,6 +284,10 @@ export function shadowOf(state, items, T, cfg = GAINER, observed = T) {
       }
     }
   }
+  // 同時入選只表示兩套冷卻後均符合條件，不是兩個獨立交易機會。
+  const picked = out.filter(r => r.paper);
+  for (const r of picked) r.paired = picked.some(x => x.k !== r.k && x.key === r.key &&
+    x.src[0] === r.src[0] && x.src[1] === r.src[1]);
   for (const k of Object.keys(sh)) if (T - sh[k].at > cfg.keepDays * D) delete sh[k];
   return out;
 }
