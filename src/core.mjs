@@ -139,9 +139,9 @@ const EXCHANGES = {
         .filter(x => x.instId.endsWith('-USDT-SWAP'))
         .map(x => {
           const last = num(x.last), o = num(x.open24h), base = x.instId.split('-')[0];
-          const c = meta[x.instId];
+          const c = String(meta[x.instId]);
           return {
-            id: x.instId, base,
+            id: x.instId, base, categoryKnown: ['1', '3', '4'].includes(c),
             cat: c === '3' ? 'stock' : (c === '4' || COMMODITY.has(base)) ? 'comm' : 'crypto',
             price: last, chg24h: o ? (last - o) / o * 100 : 0,
             qv24h: num(x.volCcy24h) * last
@@ -170,14 +170,15 @@ const EXCHANGES = {
       ]);
       if (!j || j.code !== '00000') throw new Error('清單取得失敗');
       const meta = {};
-      if (ct && ct.code === '00000') ct.data.forEach(x => meta[x.symbol] = x.isRwa === 'YES');
+      if (ct && ct.code === '00000') ct.data.forEach(x => meta[x.symbol] = String(x.isRwa).toUpperCase());
       return j.data
         .filter(x => x.symbol.endsWith('USDT'))
         .map(x => {
           const base = x.symbol.slice(0, -4);
           return {
             id: x.symbol, base,
-            cat: COMMODITY.has(base) ? 'comm' : meta[x.symbol] ? 'stock' : 'crypto',
+            categoryKnown: ['YES', 'NO'].includes(meta[x.symbol]),
+            cat: COMMODITY.has(base) ? 'comm' : meta[x.symbol] === 'YES' ? 'stock' : 'crypto',
             price: num(x.lastPr), chg24h: num(x.change24h) * 100,
             qv24h: num(x.usdtVolume || x.quoteVolume)
           };

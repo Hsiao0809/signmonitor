@@ -704,7 +704,7 @@ COLS.rate=function(){return [
   {k:'aft',l:'之後',n:1,s:function(e){var p=LP('okx',e.ccy+'-USDT-SWAP');return p&&e.last?p/e.last-1:null},v:function(e){var p=LP('okx',e.ccy+'-USDT-SWAP');return p&&e.last?pc(p/e.last-1):'—'}}]};
 /* 做空候選：各交易所漲幅榜；11-20 起只推 4H 轉弱（成交額 ≥ 15M、沒有勿空）＋掛單方案，勿空＝可能剛啟動的多方 */
 var GVL={okx:'OKX',bitget:'Bitget',bybit:'Bybit',binance:'Binance 現貨'};
-var GWHY={'1h':'只有 1H 轉弱（只記網頁）',avoid:'勿空',thin:'成交額不足 15M',noplan:'停損位置不對'};
+var GWHY={market:'非加密、類別不明或跨市場衝突','1h':'只有 1H 轉弱（只記網頁）',avoid:'勿空',thin:'成交額不足 15M',noplan:'停損位置不對'};
 var GTG={spike:['爆量','24 小時內爆量（11-20 起只標記，不算勿空）',0],wake:['沉睡甦醒','7 天內沉睡甦醒，勿空',1],layout:['布局','布局清單追蹤中，勿空',1],solo:['單家','只有單一交易所大漲',0],wide:['停損過寬','24h 高點離現價超過 10%：降槓桿、縮倉或放棄',1],noperp:['無合約','Binance 現貨榜，沒有合約不能做空',0],nok:['無K線','沒有 OKX／Bitget 合約，無法判斷轉弱',0]};
 function gTags(t){return (t||[]).map(function(k){var x=GTG[k];return x?(x[2]?'<span class="fl" title="'+esc(x[1])+'">'+x[0]+'</span>':'<span class="cat" title="'+esc(x[1])+'">'+x[0]+'</span>'):''}).join('')}
 function gAvoid(t){return (t||[]).some(function(k){return k==='wake'||k==='layout'})}
@@ -727,7 +727,7 @@ COLS.gainer=function(){return [
 COLS.gevt=function(){return [
   {k:'base',l:'代號',dd:1,s:function(e){return e.base},v:function(e){return '<div class="c0w">'+link(e.base,gTv(e))+gTags(e.tags)+(inWatch(e.base)?'<span class="star" title="已在自選">★</span>':WA(e.base))+'</div>'}},
   {k:'t',l:'時間',s:function(e){return e.t},v:function(e){return tpe(e.t)}},
-  {k:'tf',l:'週期',v:function(e){return '<span class="badge bs">'+e.tfs.map(function(t){return t.toUpperCase()}).join('＋')+' 轉弱</span>'+(e.rule==='range'?'':'<span class="cat" title="2026-11-13 前的舊規則：跌破前一根最低點">舊規則</span>')+(e.muted?'<span class="fl" title="'+esc(GWHY[e.why]||'有勿空標籤')+'，只記在網頁、沒有推播">未推播'+(e.why&&e.why!=='avoid'?'・'+esc({'1h':'1H',thin:'量少',noplan:'停損'}[e.why]||''):'')+'</span>':'')}},
+  {k:'tf',l:'週期',v:function(e){return '<span class="badge bs">'+e.tfs.map(function(t){return t.toUpperCase()}).join('＋')+' 轉弱</span>'+(e.rule==='range'?'':'<span class="cat" title="2026-11-13 前的舊規則：跌破前一根最低點">舊規則</span>')+(e.muted?'<span class="fl" title="'+esc(GWHY[e.why]||'有勿空標籤')+'，只記在網頁、沒有推播">未推播'+(e.why&&e.why!=='avoid'?'・'+esc({'1h':'1H',thin:'量少',market:'市場',noplan:'停損'}[e.why]||''):'')+'</span>':'')}},
   {k:'lim',l:'掛單',h:'4H 轉弱的掛單方案：限價空在收盤與跌破價的中間，掛 12 小時沒成交就撤；成交後持有 72 小時',n:1,s:function(e){return e.lim||null},v:function(e){return e.lim?fp(e.lim)+' <span class="cat">至 '+tpe(e.exp).slice(-5)+'</span>':'—'}},
   {k:'chg',l:'24h 漲幅',n:1,s:function(e){return e.chg},v:function(e){return pc100(e.chg)},tt:function(e){return gExTxt(e.ex)}},
   {k:'drop',l:'自高點',n:1,s:function(e){return e.drop},v:function(e){return '-'+e.drop+'%'}},
@@ -1026,7 +1026,7 @@ function rate(){
 function gainer(){
   var g=D.gainer;if(!g){CNT=null;return '<div class="empty">還沒有做空候選資料（下一個整點跑完後出現）</div>'}
   var f=F.gainer,P=function(o){return pass(f,{base:o.base,cat:o.cat||'crypto',vens:Object.keys(o.ex||{}),watch:inWatch(o.base)})};
-  var c=g.counts||{},meta='<div class="meta">各交易所 24h 漲幅榜：任一家排前 20、漲幅 ≥ 30%、成交額 ≥ 50 萬 USDT 就列入。漲幅高只是名單，不是進場訊號；<b>轉弱</b>＝已收盤的最後一根 K 收盤跌破<b>高點之後整段回檔的最低點</b>，且最高點沒有再創（1H 看近 24 根、4H 看近 12 根）。<b>11-20 起只推 4H 轉弱</b>，且 24h 成交額 ≥ 15M、沒有勿空；推播附<b>掛單方案</b>：限價空在收盤與跌破價的中間，掛 12 小時沒成交就撤，停損＝近 12 根 1H 最高點，成交後持有 72 小時（11-19 回測平均 +0.22R、成交率 85%）。1H 轉弱與其他沒推的只記在轉弱紀錄（標「未推播」）。<span class="fl">勿空</span>＝7 天內沉睡甦醒或布局清單追蹤中；24 小時內爆量只標記。轉弱只用 OKX、Bitget 的 K 線。最近一次：'+(g.lastHour?tpe(g.lastHour):'—')+'（OKX '+(c.okx||0)+'、Bitget '+(c.bitget||0)+'、Bybit '+(c.bybit||0)+'、Binance 現貨 '+(c.binance||0)+' 檔）。</div>';
+  var c=g.counts||{},meta='<div class="meta">各交易所 24h 漲幅榜：任一家排前 20、漲幅 ≥ 30%、成交額 ≥ 50 萬 USDT 就列入。漲幅高只是名單，不是進場訊號；<b>轉弱</b>＝已收盤的最後一根 K 收盤跌破<b>高點之後整段回檔的最低點</b>，且最高點沒有再創（1H 看近 24 根、4H 看近 12 根）。<b>只推加密 4H 轉弱</b>，排除市場衝突，且 K 線來源 24h 成交額 ≥ 15M、沒有勿空；推播附<b>掛單方案</b>：限價空在收盤與跌破價的中間，掛 12 小時沒成交就撤，停損＝近 12 根 1H 最高點，成交後持有 72 小時。1H 轉弱與其他沒推的只記在轉弱紀錄（標「未推播」）。<span class="fl">勿空</span>＝7 天內沉睡甦醒或布局清單追蹤中；24 小時內爆量只標記。轉弱只用 OKX、Bitget 的 K 線。最近一次：'+(g.lastHour?tpe(g.lastHour):'—')+'（OKX '+(c.okx||0)+'、Bitget '+(c.bitget||0)+'、Bybit '+(c.bybit||0)+'、Binance 現貨 '+(c.binance||0)+' 檔）。</div>';
   if(f.pane==='evt'){var el=g.events.filter(function(e){return P(e)&&(!f.avoid||!gAvoid(e.tags))});CNT=[el.length,g.events.length];
     return '<div class="vs">'+meta+panel('轉弱紀錄 <small>保留 7 天</small>',table('gevt',el,COLS.gevt(),'還沒有轉弱紀錄'),'grow')+'</div>'}
   var list=g.items.filter(function(o){return P(o)&&(!f.weak||gWeak(o))&&(!f.avoid||!gAvoid(o.tags))});CNT=[list.length,g.items.length];
@@ -1035,7 +1035,7 @@ function gainer(){
 /* ---------- 自選 ---------- */
 var VC={};
 /* ---------- 訊號成績：每筆訊號之後 4／24／72 小時的實際走勢（src/score.mjs） ---------- */
-var SCK={hourly:'盤中爆量',est:'盤中推算',pre:'預警',dormant:'沉睡甦醒',rate:'借幣利率',cross:'4H 金叉',crossd:'日線金叉',gainer:'做空候選轉弱',gnew:'轉弱・新規則（全部）',gnewp:'轉弱・新規則（排除勿空＝實際推播）',gold:'轉弱・舊規則（全部）',goldp:'轉弱・舊規則（排除勿空）',gplan:'4H 轉弱掛單方案（全部）',gplanp:'4H 轉弱掛單方案（實際推播）'},SCC={'加密':'crypto','股票':'stock','商品':'comm'};
+var SCK={hourly:'盤中爆量',est:'盤中推算',pre:'預警',dormant:'沉睡甦醒',rate:'借幣利率',cross:'4H 金叉',crossd:'日線金叉',gainer:'做空候選轉弱',gnew:'轉弱・新規則（全部）',gnewp:'轉弱・新規則（排除勿空）',gold:'轉弱・舊規則（全部）',goldp:'轉弱・舊規則（排除勿空）',gplan:'4H 轉弱掛單方案（全部）',gplanp:'4H 轉弱掛單方案（符合推播條件）'},SCC={'加密':'crypto','股票':'stock','商品':'comm'};
 var SC=lsg('sm_sc',{w:'all',h:'24'});if(!/^(7|30|all)$/.test(SC.w))SC.w='all';if(!/^(4|24|72)$/.test(SC.h))SC.h='24';
 function scSeg(k,opts){return '<span class="seg">'+opts.map(function(o){return '<button data-sc="'+k+'" data-v="'+o[0]+'" class="'+(SC[k]===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</span>'}
 /* 樣本不足（<30 筆）的數字灰字 */
@@ -1097,14 +1097,25 @@ function score(){
   var pl=W.plan||[],sgR=function(v){return v==null?'—':rr(v)};
   var plc=[{l:'範圍',v:function(x){return '<b>'+SCK[x.k]+'</b>'}},
     {l:'訊號數',n:1,v:function(x){return String(x.sig)}},
-    {l:'成交率',n:1,h:'掛單 12 小時內成交的比例；回測 85%',v:function(x){return x.fill.toFixed(0)+'%'}},
+    {l:'成交率',n:1,h:'掛單 12 小時內成交的比例',v:function(x){return x.fill.toFixed(0)+'%'}},
     {l:'成交筆數',ml:'成交',n:1,v:function(x){return x.n>=30?String(x.n):'<span class="cat">'+x.n+'</span>'}},
-    {l:'平均',n:1,h:'成交後的平均 R；回測 +0.22R',v:function(x){return sgR(x.avg)}},
+    {l:'平均',n:1,h:'成交後的平均 R',v:function(x){return sgR(x.avg)}},
     {l:'中位數',n:1,m:1,v:function(x){return sgR(x.med)}},
     {l:'勝率',n:1,v:function(x){return x.n?x.win.toFixed(0)+'%':'—'}},
     {l:'碰停損',n:1,m:1,v:function(x){return String(x.stop)}}];
-  return ctl+'<div class="vs">'+meta+
-    panel('做空候選：4H 轉弱掛單方案 <small>11-20 起；限價空在收盤與跌破價的中間、掛 12h、停損近 12 根 1H 高點、成交後 72h 平倉。時間範圍跟上面的按鈕，跟持有時間無關</small>',table('scp',pl,plc,'還沒有結果（訊號後 84 小時才有）'),'fix')+
+  var paperCols=[
+    {l:'規則',v:function(x){return x.k==='gold'?'舊版':'新版'}},
+    {l:'結算',n:1,v:function(x){return String(x.n)}},
+    {l:'淨均值',n:1,v:function(x){return rr(x.avg)}},
+    {l:'勝率',n:1,v:function(x){return scW(x)}},
+    {l:'成本 0.5%',n:1,v:function(x){return rr(x.stress)}},
+    {l:'去最佳 5%',n:1,v:function(x){return rr(x.trimmed)}},
+    {l:'獲利因子',n:1,v:function(x){return x.pf==null?'—':x.pf.toFixed(2)}},
+    {l:'結算回撤',n:1,v:function(x){return x.dd==null?'—':x.dd.toFixed(2)+'R'}},
+    {l:'等待／缺資料／失效',v:function(x){return [x.pending,x.missing,x.invalid].join(' / ')}}];
+  var paper=W.paper?panel('1H 轉弱做空 · 前向模擬 <small>同幣每套 72h 首筆，下一整點進場，含 0.2% 成本及估算資金費。兩套不可相加，樣本少於 30 筆僅供觀察</small>',table('paper',W.paper,paperCols),'fix'):'';
+  return ctl+'<div class="vs">'+paper+meta+
+    panel('做空候選：4H 轉弱掛單方案 <small>新版模擬，同根觸及限價和停損計停損，未計資金費；限價空在收盤與跌破價的中間、掛 12h、停損近 12 根 1H 高點、成交後 72h 平倉。時間範圍跟上面的按鈕，跟持有時間無關</small>',table('scp',pl,plc,'還沒有結果（訊號後 84 小時才有）'),'fix')+
     panel('爆發標記 <small>加密的盤中爆量／推算／預警，11-13 起；回測時候選約 3 成、可略過約 1%、一般約 1 成多</small>',table('scm',mk,mc,'還沒有結果（標記上線後 '+h+' 小時才有）'),'fix')+
     panel('結構標記 <small>盤中爆量／推算／預警，11-15 起；這根 1H 相對前 7 天高低點的位置</small>',table('scs',sk,sc2,'還沒有結果（標記上線後 '+h+' 小時才有）'),'fix')+
     panel('各訊號成績 <small>'+({'7':'近 7 天','30':'近 30 天',all:'全部'})[SC.w]+'，持有 '+h+' 小時</small>',table('sck',kr,kc,'這段期間還沒有結果'),'fix')+

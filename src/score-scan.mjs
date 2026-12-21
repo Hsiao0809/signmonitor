@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getJSON } from './venues.mjs';
+import { duePaper, settlePaper, fundingHistory } from './forward.mjs';
 import * as SC from './score.mjs';
 
 const H = SC.H;
@@ -91,7 +92,7 @@ async function main() {
   }
 
   /* 3. 到期的才抓 K 線：進場價還沒有，或某個持有時間剛滿 */
-  const due = [...open.values()].filter(r => r.src && (r.e == null || SC.HZ.some(h => !(r.m && r.m[h]) && now >= (r.st ?? r.t) + h * H + 2 * 60e3)
+  const due = [...open.values()].filter(r => r.src && (duePaper(r, now) || r.e == null || SC.HZ.some(h => !(r.m && r.m[h]) && now >= (r.st ?? r.t) + h * H + 2 * 60e3)
     || (r.k === 'gplan' && !r.pr && now >= (r.st ?? r.t) + SC.planDueH() * H + 2 * 60e3)));
   const keys = [...new Set(due.map(r => r.src.join(':')))];
   const bars = new Map();
@@ -106,6 +107,17 @@ async function main() {
       await sleep(120);
     }
   }));
+  const funding = new Map();
+  for (const r of due) {
+    if (!duePaper(r, now)) continue;
+    const key = r.src.join(':');
+    if (!funding.has(key)) {
+      const rates = await fundingHistory(r.src, getJSON).catch(() => null);
+      funding.set(key, rates);
+      if (!rates) console.warn('模擬缺資金費率', key);
+    }
+    settlePaper(r, bars.get(key), funding.get(key), now);
+  }
   const bench = { BTC: bars.get('okx:BTC-USDT-SWAP'), QQQ: bars.get('okx:QQQ-USDT-SWAP') };
   let filled = 0;
   for (const r of due) {
@@ -117,13 +129,14 @@ async function main() {
 
   /* 3b. 大盤狀態（BTC 4H，Binance 1H 約 41 天）：還沒標的紀錄補上；結案前標好，done/ 只追加不回頭改 */
   const rgAt = SC.regimeFn(bars.get('binance:BTCUSDT'));
-  for (const r of open.values()) if (r.rg === undefined && SC.REGIME_KINDS.includes(r.k) && r.c === '加密') { const g = rgAt(r.t); if (g) r.rg = g; }
+  for (const r of open.values()) if (r.rg === undefined && (r.paper || SC.REGIME_KINDS.includes(r.k)) && r.c === '加密') { const g = rgAt(r.t); if (g) r.rg = g; }
 
   /* 4. 結案的搬到 done/ */
   let closed = 0;
   for (const [id, r] of open) {
     if (!SC.isDone(r, now) && !(r.src === null && now - r.t > 6 * H)) continue;
-    if (r.e != null) {
+    if (r.paper?.status === 'pending') r.paper.status = 'missing';
+    if (r.e != null || r.paper) {
       const f = path.join(DIR, 'done', `${new Date(r.t).toISOString().slice(0, 7)}.jsonl`);
       fs.appendFileSync(f, JSON.stringify(r) + '\n');
       closed++;
@@ -136,7 +149,7 @@ async function main() {
 
   /* 5. 統計 → Issue 本文 */
   const done = fs.readdirSync(path.join(DIR, 'done')).filter(f => f.endsWith('.jsonl')).flatMap(f => readJsonl(path.join(DIR, 'done', f)));
-  for (const r of done) if (r.rg === undefined && SC.REGIME_KINDS.includes(r.k) && r.c === '加密') { const g = rgAt(r.t); if (g) r.rg = g; }   /* 只用在這次統計，不改檔案 */
+  for (const r of done) if (r.rg === undefined && (r.paper || SC.REGIME_KINDS.includes(r.k)) && r.c === '加密') { const g = rgAt(r.t); if (g) r.rg = g; }   /* 只用在這次統計，不改檔案 */
   const sum = SC.summarize([...done, ...openArr], now);
   fs.writeFileSync(path.join(OUT, 'score-body.md'), SC.embedScore(SC.renderMd(sum), sum));
   console.log(`訊號成績：新批次 ${runsNew}、新紀錄 ${added}、補上 ${filled}、結案 ${closed}、追蹤中 ${openArr.length}、已結案 ${done.length}；抓 K 線 ${keys.length} 檔（失敗 ${failed}）`);

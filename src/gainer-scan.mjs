@@ -12,7 +12,7 @@ import { isStable } from './rate.mjs';
 import { GAINER, mergeBoards, enrich } from './gainer.mjs';
 
 const num = v => (v === '' || v == null || !isFinite(+v) ? null : +v);
-const asRows = list => list.map(m => ({ base: m.base, id: m.id, cat: m.cat, last: m.price, chg: m.chg24h, qv: m.qv24h }));
+const asRows = list => list.map(m => ({ base: m.base, id: m.id, cat: m.categoryKnown === false ? 'unknown' : m.cat, last: m.price, chg: m.chg24h, qv: m.qv24h }));
 
 export async function okxBoard() { return asRows(await core.EXCHANGES.okx.list()); }
 export async function bitgetBoard() { return asRows(await core.EXCHANGES.bitget.list()); }

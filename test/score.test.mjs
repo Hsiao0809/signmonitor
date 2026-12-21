@@ -181,9 +181,9 @@ test('掛單方案（gplan）：解析、成交判定、停損與到期、沒成
   /* 成交後碰停損；跳空開在停損上方用開盤價 */
   const stop = ohlc(t, [[1, 1.12, 0.99, 1.05], [1.2, 1.25, 1.1, 1.2], [1.4, 1.5, 1.35, 1.45], ...flat(72)]);
   assert.deepEqual(SC.simPlan(1.1, 1.32, stop, t), [Math.round(((1.1 - 1.4) / 1.1 - 0.002) / 0.2 * 100) / 100, '停損']);
-  /* 12 根都沒碰到 → 未成交；成交前先碰停損 → 未成交 */
+  /* 12 根都沒碰到 → 未成交；同根觸及停損 → 成交後停損 */
   assert.deepEqual(SC.simPlan(1.1, 1.32, ohlc(t, flat(84)), t), [0, '未成交']);
-  assert.deepEqual(SC.simPlan(1.1, 1.32, ohlc(t, [[1, 1.4, 0.99, 1.3], ...flat(83)]), t), [0, '未成交']);
+  assert.deepEqual(SC.simPlan(1.1, 1.32, ohlc(t, [[1, 1.4, 0.99, 1.3], ...flat(83)]), t), [-1.01, '停損']);
   /* K 線不夠 → null */
   assert.equal(SC.simPlan(1.1, 1.32, ohlc(t, [[1, 1.12, 0.99, 1.05], ...flat(10)]), t), null);
   /* fill()：84 小時後才算；結案要等 pr */
@@ -198,7 +198,7 @@ test('掛單方案（gplan）：解析、成交判定、停損與到期、沒成
   const sum = SC.summarize([rec, miss], t + 90 * H);
   const pl = sum.win.all.plan.find(x => x.k === 'gplanp');
   assert.equal(pl.sig, 2); assert.equal(pl.fill, 50); assert.equal(pl.n, 1); assert.equal(pl.avg, rec.pr[0]);
-  assert.match(SC.renderMd(sum), /4H 轉弱掛單方案（實際推播） \| 2 \| 50% \| 1 \|/);
+  assert.match(SC.renderMd(sum), /4H 轉弱掛單方案（符合推播條件） \| 2 \| 50% \| 1 \|/);
   assert.ok(!sum.win.all.kinds.some(r => r.k === 'gplan') || !/\| 4H 轉弱掛單方案（全部） \| 加密 \|/.test(SC.renderMd(sum)));   /* 不混進各訊號表 */
 });
 
