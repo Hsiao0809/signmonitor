@@ -367,7 +367,7 @@ async function main() {
       gstats = r.counts;
       /* 新舊轉弱規則並行紀錄（含沒推播的勿空），給訊號成績比較；寫到 logs/gainer/（台灣日期），由 workflow commit 回 repo */
       try {
-        const sh = GN.shadowOf(gstate, r.items, gHour);
+        const sh = GN.shadowOf(gstate, r.items, gHour, GN.GAINER, Date.now());
         if (sh.length) {
           const dir = a['gainer-log'] || 'logs/gainer';
           fs.mkdirSync(dir, { recursive: true });

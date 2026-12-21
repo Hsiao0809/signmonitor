@@ -15,25 +15,34 @@ export const RULE = { target: 2, cost: 0.002 };
  * ema：與 bars 對齊的 EMA20（null＝不用 EMA 出場）。
  * 回傳 { r, why, open, half, n } 或 null（停損方向不對、沒有 K 線）
  */
-export function simRule(dir, entry, stop, bars, ema = null, cfg = RULE) {
+export function simRule(dir, entry, stop, bars, ema = null, cfg = RULE, deadIndex = -1) {
   if (!(entry > 0) || !(stop > 0) || !bars || !bars.length) return null;
   const risk = dir > 0 ? entry - stop : stop - entry;
   if (!(risk > 0)) return null;
   const R = px => dir * (px - entry) / risk;
   const tgt = entry + dir * cfg.target * risk;
   const costR = cfg.cost * entry / risk;
-  let half = false, s = stop, r = 0;
-  const done = (why, n) => ({ r: round(r - costR), why, open: false, half, n });
+  let half = false, s = stop, r = 0, halfAt = null;
+  const done = (why, n) => ({ r: round(r - costR), why, open: false, half, halfAt, n });
   for (let i = 0; i < bars.length; i++) {
     const b = bars[i];
     const part = half ? 0.5 : 1;
-    if (dir > 0 ? b.l <= s : b.h >= s) { r += part * R(s); return done(half ? '保本' : '停損', i + 1); }
-    if (!half && (dir > 0 ? b.h >= tgt : b.l <= tgt)) { half = true; r += 0.5 * cfg.target; s = entry; }
+    if (dir > 0 ? b.l <= s : b.h >= s) {
+      const px = b.o > 0 ? (dir > 0 ? Math.min(s, b.o) : Math.max(s, b.o)) : s;
+      r += part * R(px);
+      return done(half ? '保本' : '停損', i + 1);
+    }
+    if (!half && (dir > 0 ? b.h >= tgt : b.l <= tgt)) {
+      half = true; halfAt = i + 1; r += 0.5 * cfg.target; s = entry;
+      // 收盤已回到成本另一側，必然在減倉後再次穿越成本。
+      if (R(b.c) <= 0) return done('保本', i + 1);
+    }
+    if (i === deadIndex) { r += (half ? 0.5 : 1) * R(b.c); return done('死叉', i + 1); }
     const e = ema ? ema[i] : null;
     if (e != null && (dir > 0 ? b.c < e : b.c > e)) { r += (half ? 0.5 : 1) * R(b.c); return done('EMA20', i + 1); }
   }
   const last = bars[bars.length - 1].c;
-  return { r: round(r + (half ? 0.5 : 1) * R(last) - costR), why: '持有中', open: true, half, n: bars.length };
+  return { r: round(r + (half ? 0.5 : 1) * R(last) - costR), why: '持有中', open: true, half, halfAt, n: bars.length };
 }
 const round = v => Math.round(v * 100) / 100;
 

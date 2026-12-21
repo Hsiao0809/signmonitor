@@ -8,6 +8,7 @@
    - 超額＝報酬減掉同一段時間 BTC（加密）或 QQQ（股票）的報酬，用來分辨「訊號本身有效」還是「只是大盤在漲跌」。
    - 勝率扣 0.2% 來回成本。
    ============================================================ */
+import { paperStats } from './forward.mjs';
 import zlib from 'node:zlib';
 import { simRule, ruleStats } from './rule.mjs';
 
@@ -27,12 +28,12 @@ export const KINDS = {
   gainer: { l: '做空候選轉弱', dir: -1 },
   /* 轉弱新舊規則並行（logs/gainer/，2026-11-13 起；含沒推播的勿空）。of：由同一批紀錄篩出的子集合 */
   gnew: { l: '轉弱・新規則（全部）', dir: -1 },
-  gnewp: { l: '轉弱・新規則（排除勿空＝實際推播）', dir: -1, of: r => r.k === 'gnew' && !(r.tg || []).includes('勿空') },
+  gnewp: { l: '轉弱・新規則（排除勿空）', dir: -1, of: r => r.k === 'gnew' && !(r.tg || []).includes('勿空') },
   gold: { l: '轉弱・舊規則（全部）', dir: -1 },
   goldp: { l: '轉弱・舊規則（排除勿空）', dir: -1, of: r => r.k === 'gold' && !(r.tg || []).includes('勿空') },
   /* 4H 轉弱掛單方案（logs/gainer/ 的 gplan，2026-11-20 起）：報酬欄位仍以收盤價計；掛單結果另算（rec.pr，見 simPlan） */
   gplan: { l: '4H 轉弱掛單方案（全部）', dir: -1 },
-  gplanp: { l: '4H 轉弱掛單方案（實際推播）', dir: -1, of: r => r.k === 'gplan' && (r.tg || []).includes('推播') }
+  gplanp: { l: '4H 轉弱掛單方案（符合推播條件）', dir: -1, of: r => r.k === 'gplan' && (r.tg || []).includes('推播') }
 };
 export const GK = ['gnew', 'gnewp', 'gold', 'goldp', 'gplan', 'gplanp'];
 /* 掛單方案：掛 12 小時、成交後持有 72 小時（與 gainer.mjs GAINER.push 一致） */
@@ -146,9 +147,15 @@ export function parseRun(parts) {
       }
     } else if (kind === '做空候選・轉弱') {
       const t = tw(md, hm1, sent);
-      for (const L of lines) {
+      for (const [i, L] of lines.entries()) {
         const m = /^((?:【[^】]+】)*)([A-Z0-9]+) (1H|4H)(?:＋(?:1H|4H))? 轉弱/.exec(L);
-        if (m) out.push({ k: 'gainer', b: m[2], c: '加密', t, tg: tagsOf(m[1]), v: ['okx', 'bitget'] });
+        if (m) {
+          const venue = /｜(OKX|Bitget)$/.exec(lines[i + 1] || '');
+          const v = venue ? [VEN[venue[1]]] : ['okx', 'bitget'];
+          const r = { k: 'gainer', b: m[2], c: '加密', t, tg: tagsOf(m[1]), v };
+          if (venue) r.src = [v[0], r.b + (v[0] === 'okx' ? '-USDT-SWAP' : 'USDT')];
+          out.push(r);
+        }
       }
     }
   }
@@ -161,13 +168,21 @@ export function parseShadow(d) {
   if (!d || !['gnew', 'gold', 'gplan'].includes(d.k) || !d.b || !isFinite(d.t) || !Array.isArray(d.src)) return null;
   if (d.k === 'gplan' && !(d.lim > 0 && d.sl > d.lim)) return null;
   const tg = [...(d.avoid ? ['勿空'] : []), ...(d.k === 'gplan' && d.push ? ['推播'] : []), ...(d.tfs || []).map(t => String(t).toUpperCase())];
-  const base = { k: d.k, b: d.b, c: '加密', t: d.t, tg, v: [d.src[0]], src: d.src, id: `${d.k}|${d.b}|${d.t}|${d.src[0]}` };
+  const c = d.model !== 2 && !d.cat ? '加密' : ({ crypto: '加密', stock: '股票', comm: '商品' })[d.cat] || '未分類';
+  const base = { k: d.k, b: d.b, c, t: d.t, tg, v: [d.src[0]], src: d.src, id: `${d.k}|${d.b}|${d.t}|${d.src[0]}` };
+  if (d.model === 2) {
+    Object.assign(base, { model: 2, conflict: !!d.conflict, observed: d.observed });
+    if (d.paper === 1 && d.k !== 'gplan' && c === '加密' && !d.conflict && !d.avoid &&
+        d.tfs?.length === 1 && d.tfs[0] === '1h' && d.peak > 0 &&
+        d.observed >= d.t && d.observed < d.t + H)
+      base.paper = { v: 1, start: d.t + H, status: 'pending' };
+  }
   if (d.k === 'gplan') return { ...base, lim: d.lim, sl: d.sl };
   return { ...base, ...(d.peak > 0 ? { pk: d.peak } : {}) };
 }
 
 /**
- * 掛單方案的結果：從 start 那根 1H 開始，limitH 根內最高價碰到 lim 就算在 lim 成交（同一根先碰到停損算沒成交）；
+ * 掛單方案的結果：從 start 那根 1H 開始，limitH 根內最高價碰到 lim 就算在 lim 成交（同根觸及停損採保守成交後停損）；
  * 成交後下一根起，碰停損（跳空用開盤價）出場，否則第 holdH 根收盤平倉；扣成本。
  * 回傳 [R, '未成交'|'停損'|'到期'] 或 null（K 線還不夠／中間有缺）
  */
@@ -178,7 +193,11 @@ export function simPlan(lim, sl, bars, start, cfg = PLAN, cost = COST) {
   for (let i = 0; i < cfg.limitH; i++) {
     const b = at(i);
     if (!b) return null;
-    if (b[2] >= sl) return [0, '未成交'];
+    if (b[2] >= sl) {
+      // 空單限價已掛出，不能因同根到達停損而把虧損刪掉。跳空採較差的開盤。
+      const loss = (lim - Math.max(sl, b[1]) - cost * lim) / (sl - lim);
+      return [Math.round(loss * 100) / 100, '停損'];
+    }
     if (b[2] >= lim) { f = i; break; }
   }
   if (f < 0) return [0, '未成交'];
@@ -276,7 +295,7 @@ export function fill(rec, bars, bench, now) {
   /* 掛單方案（gplan）：掛單期＋持有期的 K 線都到了才算一次 */
   if (rec.k === 'gplan' && !rec.pr && rec.st != null && now >= rec.st + planDueH() * H) {
     const pr = simPlan(rec.lim, rec.sl, bars, rec.st);
-    if (pr) { rec.pr = pr; changed = true; }
+    if (pr) { rec.pr = pr; rec.prVersion = 2; changed = true; }
   }
   return changed;
 }
@@ -304,7 +323,8 @@ export function regimeFn(btc1h) {
 }
 export const REGIME_KINDS = ['hourly', 'est', 'pre', 'dormant', 'rate', 'cross', 'crossd'];
 /** 72h 補完，或過了 84 小時（資料缺口）就結案 */
-export const isDone = (rec, now) => rec.k === 'gplan'
+export const isDone = (rec, now) => rec.paper?.status === 'pending' ? now - rec.t > 84 * H
+  : rec.k === 'gplan'
   ? !!(rec.pr && rec.m && rec.m[72]) || now - rec.t > (planDueH() + 12) * H
   : !!(rec.m && rec.m[72]) || now - rec.t > 84 * H;
 
@@ -382,7 +402,9 @@ export function summarize(recs, now) {
   const W = { '7': 7, '30': 30, all: Infinity };
   const win = {};
   for (const [key, days] of Object.entries(W)) {
-    const rs = recs.filter(r => r.e != null && now - r.t <= days * 864e5);
+    const windowRows = recs.filter(r => r.t <= now && now - r.t <= days * 864e5);
+    const paper = paperStats(windowRows);
+    const rs = windowRows.filter(r => r.e != null && !r.conflict && r.c !== '未分類');
     const kinds = [];
     for (const k of Object.keys(KINDS)) for (const c of ['加密', '股票', '商品']) {
       const of = KINDS[k].of;
@@ -425,19 +447,19 @@ export function summarize(recs, now) {
     const rule = [];
     for (const k of ['gnew', 'gnewp', 'gold', 'goldp']) {
       const of = KINDS[k].of;
-      const g = rs.filter(r => (of ? of(r) : r.k === k) && r.rr);
+      const g = rs.filter(r => (of ? of(r) : r.k === k) && r.c === '加密' && r.rr);
       if (g.length) rule.push({ k, ...ruleStats(g.map(r => r.rr[0])) });
     }
     /* 掛單方案：成交率與成交後的 R（沒成交不算進 R） */
     const plan = [];
     for (const k of ['gplanp', 'gplan']) {
       const of = KINDS[k].of;
-      const g = rs.filter(r => (of ? of(r) : r.k === k) && r.pr);
+      const g = rs.filter(r => (of ? of(r) : r.k === k) && r.c === '加密' && r.pr && r.prVersion === 2);
       if (!g.length) continue;
       const fl = g.filter(r => r.pr[1] !== '未成交');
       plan.push({ k, sig: g.length, fill: Math.round(fl.length / g.length * 1000) / 10, stop: fl.filter(r => r.pr[1] === '停損').length, ...ruleStats(fl.map(r => r.pr[0])) });
     }
-    win[key] = { n: rs.length, kinds, feats, marks, shapes, regime, rule, plan };
+    win[key] = { n: rs.length, kinds, feats, marks, shapes, regime, rule, plan, paper };
   }
   const recent = recs.filter(r => r.m && r.m[4]).sort((a, b) => b.t - a.t).slice(0, 120).map(r => ({
     k: r.k, b: r.b, c: r.c, t: r.t, v: (r.v || [])[0] || null, x: r.x ?? r.xs ?? null, ch: r.ch ?? null, tg: (r.tg || []).filter(x => x !== '自選').slice(0, 3), w: (r.tg || []).includes('自選') ? 1 : 0,
@@ -456,6 +478,16 @@ export function renderMd(sum) {
   L.push(`更新：${tpe(sum.at)} 台灣時間｜紀錄起點 ${sum.first ? tpe(sum.first) : '—'}｜共 ${sum.total} 筆，已有 24h 結果 ${sum.filled} 筆`, '');
   L.push('進場＝訊號那根 1H K 收盤價；報酬以做多計算（做空候選以做空計算）；超額＝減掉同時段 BTC（加密）／QQQ（股票）；勝率扣 0.2% 成本。樣本少於 30 筆僅供參考。完整表格在網頁「成績」分頁。', '');
   const w = sum.win.all;
+  const fmt = v => v == null ? '—' : v.toFixed(2) + 'R';
+  L.push('## 1H 轉弱做空｜前向模擬（不推播）', '',
+    '| 規則 | 已結算 | 等待 | 缺資料 | 失效 | 勝率 | 淨均值 | 成本 0.5% | 去最佳 5% | 獲利因子 | 已結算最大回撤 |',
+    '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|');
+  for (const x of w.paper || []) {
+    const row = [x.k === 'gold' ? '舊版' : '新版', x.n, x.pending, x.missing, x.invalid,
+      x.n ? x.win + '%' : '—', fmt(x.avg), fmt(x.stress), fmt(x.trimmed), x.pf?.toFixed(2) ?? '—', fmt(x.dd)];
+    L.push('| ' + row.join(' | ') + ' |');
+  }
+  L.push('', '只收新版上線後的加密單獨 1H，排除勿空與市場衝突。同幣每套 72h 首筆，下一整點開盤模擬，扣 0.2% 與估算資金費。兩套重疊不可合計。缺 K 或缺費率不計入淨均值。回撤按出場時段、每筆等風險計，未含浮虧。', '');
   L.push('## 各訊號（全部期間，持有 24 小時）', '', '| 訊號 | 類別 | 筆數 | 獨立時段 | 平均 | 中位數 | 勝率 | 超額 | 反向做空 | 前後一致 |', '|---|---|---:|---:|---:|---:|---:|---:|---:|---|');
   for (const r of w.kinds) {
     const s = r.h[24];
@@ -464,7 +496,7 @@ export function renderMd(sum) {
   }
   L.push('', '反向做空＝訊號價放空、10% 停損、到期平倉、扣成本的平均報酬。', '');
   const gk = ['gnew', 'gnewp', 'gold', 'goldp'];
-  const gr = w.kinds.filter(r => gk.includes(r.k));
+  const gr = w.kinds.filter(r => gk.includes(r.k) && r.c === '加密');
   if (gr.length) {
     L.push('## 做空候選轉弱：新舊規則並行（2026-11-13 起，以做空計算）', '', '| 規則 | 4h 筆數 | 4h 平均 | 4h 勝率 | 4h 最大不利 | 24h 筆數 | 24h 平均 | 24h 勝率 | 24h 最大不利 |', '|---|---:|---:|---:|---:|---:|---:|---:|---:|');
     for (const k of gk) {
@@ -492,15 +524,15 @@ export function renderMd(sum) {
     L.push('', '用來驗證「BTC 4H 死叉中不做多」有沒有用：金叉中明顯比死叉中好，才把它寫成規則。', '');
   }
   if (w.plan && w.plan.length) {
-    L.push('## 做空候選：4H 轉弱掛單方案（2026-11-20 起）', '', '| 範圍 | 訊號數 | 成交率 | 成交筆數 | 平均 | 中位數 | 勝率 | 碰停損 |', '|---|---:|---:|---:|---:|---:|---:|---:|');
+    L.push('## 做空候選：4H 轉弱掛單方案（新版成交模擬）', '', '| 範圍 | 訊號數 | 成交率 | 成交筆數 | 平均 | 中位數 | 勝率 | 碰停損 |', '|---|---:|---:|---:|---:|---:|---:|---:|');
     const sg = v => v == null ? '—' : `${v >= 0 ? '+' : ''}${v}R`;
     for (const x of w.plan) L.push(`| ${KINDS[x.k].l} | ${x.sig} | ${x.fill}% | ${x.n} | ${sg(x.avg)} | ${sg(x.med)} | ${x.n ? `${x.win}%` : '—'} | ${x.stop} |`);
-    L.push('', '限價空在 (4H 收盤＋被跌破的回檔低點) ÷ 2，掛 12 小時；停損＝近 12 根 1H 最高點；成交後 72 小時收盤平倉，扣 0.2% 成本。回測基準：成交率 85%、平均 +0.22R。', '');
+    L.push('', '限價空在 (4H 收盤＋被跌破的回檔低點) ÷ 2，掛 12 小時；停損＝近 12 根 1H 最高點；成交後 72 小時收盤平倉，扣 0.2% 成本。同根觸及限價與停損計停損，未計資金費。歷史舊版結果另存，未混入本表。', '');
   }
   if (w.rule && w.rule.length) {
     L.push('## 照規則交易：做空轉弱（2026-11-19 起）', '', '| 規則 | 筆數 | 平均 | 中位數 | 勝率 |', '|---|---:|---:|---:|---:|');
     for (const x of w.rule) L.push(`| ${KINDS[x.k].l} | ${x.n} | ${x.avg >= 0 ? '+' : ''}${x.avg}R | ${x.med >= 0 ? '+' : ''}${x.med}R | ${x.win}% |`);
-    L.push('', '轉弱收盤放空、停損＝近期高點、到 2R 先平一半並把停損移到成本、72 小時到期平倉，扣 0.2% 成本。金叉的照規則成績在「金叉清單」Issue。', '');
+    L.push('', '歷史比較含早期未分商品的資料，不能視為前向成績。轉弱收盤放空、停損＝近期高點、到 2R 先平一半並把停損移到成本、72 小時到期平倉，扣 0.2% 成本。金叉的照規則成績在「金叉清單」Issue。', '');
   }
   L.push('## 盤中爆量細分（全部期間，24 小時：有這個條件／沒有）', '', '| 類別 | 條件 | 有：筆數 | 有：超額 | 有：反向做空 | 沒有：筆數 | 沒有：超額 |', '|---|---|---:|---:|---:|---:|---:|');
   for (const f of w.feats) L.push(`| ${f.c} | ${f.label} | ${f.yes[24].n || 0} | ${pct(f.yes[24].ex)} | ${pct(f.yes[24].fd)} | ${f.no[24].n || 0} | ${pct(f.no[24].ex)} |`);

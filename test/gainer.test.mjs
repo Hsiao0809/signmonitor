@@ -45,7 +45,7 @@ test('名單：Bybit 單獨有合約時沒有 K 線來源；Bybit 與 OKX 同時
   const only = G.mergeBoards({ bybit: [row('ZZZ', 60, 4e6)] })[0];
   assert.equal(only.sv, 'bybit'); assert.equal(only.kex, null);
   const both = G.mergeBoards({ bybit: [row('ZZZ', 60, 9e6)], okx: [row('ZZZ', 58, 1e6, 1, 'ZZZ-USDT-SWAP')] })[0];
-  assert.equal(both.sv, 'bybit'); assert.equal(both.kex, 'okx');
+  assert.equal(both.sv, 'okx'); assert.equal(both.qv, 1e6); assert.equal(both.kex, 'okx');
 });
 
 /* 1H 的 K：多根上漲、最高點在中間，最後一根跌破前一根低點 */
@@ -143,7 +143,7 @@ test('標籤：勿空、單家、無合約、無 K 線', () => {
 function weakItem(key, tfs, bar = T - H) {
   const weak = {};
   tfs.forEach(tf => { weak[tf] = { tf, t: bar, c: 1.3, brk: 1.4, peak: 1.6, drop: 18.8 }; });
-  return { key, base: key, ex: { okx: { chg: 80, qv: 2e7, last: 1.3, id: `${key}-USDT-SWAP`, rank: 1 } }, chgMax: 80, sv: 'okx', sid: `${key}-USDT-SWAP`, kex: 'okx', kid: `${key}-USDT-SWAP`, px: 1.3, qv: 2e7, hi24: 1.7, hi12: 1.6, stopPct: 23.1, weak, tags: [] };
+  return { key, cat: 'crypto', base: key, ex: { okx: { chg: 80, qv: 2e7, last: 1.3, id: `${key}-USDT-SWAP`, rank: 1 } }, chgMax: 80, sv: 'okx', sid: `${key}-USDT-SWAP`, kex: 'okx', kid: `${key}-USDT-SWAP`, px: 1.3, qv: 2e7, hi24: 1.7, hi12: 1.6, stopPct: 23.1, weak, tags: [] };
 }
 
 test('通知：同一檔 1H、4H 同時轉弱合成一筆；同一根 K 不重複；冷卻期內不重複；只有 1H 的只記網頁', () => {
@@ -183,7 +183,7 @@ test('通知：勿空、成交額不足的 4H 轉弱不推播、只記在轉弱�
   const a = weakItem('AAA', ['4h']); a.tags = ['wake']; a.chgMax = 50;
   const b = weakItem('BBB', ['4h']); b.chgMax = 150;
   const d = weakItem('DDD', ['4h']); d.tags = ['spike', 'solo']; d.chgMax = 90;
-  const t = weakItem('THN', ['4h']); t.qv = 14.9e6; t.chgMax = 70;
+  const t = weakItem('THN', ['4h']); t.qv = t.ex.okx.qv = 14.9e6; t.chgMax = 70;
   const c = weakItem('CCC', []);
   const ev = G.applyScan(st, [a, b, c, d, t], T);
   assert.deepEqual(ev.map(e => e.base), ['BBB', 'DDD']);                 /* 24h 爆量、單家不是勿空，照推 */
@@ -330,4 +330,123 @@ test('文字：每檔一個段落，12 檔也能依空行切成不超過上限�
   assert.ok(blocks.every(b => b.length < 3500));
   assert.ok(blocks.slice(1, 13).every(b => (b.match(/\u0001/g) || []).length === 1 && (b.match(/\u0003/g) || []).length === 1));
   assert.match(blocks[13], /example\.com/);
+});
+
+import { parseShadow, summarize, isDone, renderMd, simPlan } from '../src/score.mjs';
+import { settlePaper, fundingHistory, paperStats } from '../src/forward.mjs';
+
+test('SNDK 型跨市場衝突、商品與未知類別不會觸發推播或前向模擬', () => {
+  const [x] = G.mergeBoards({ okx: [row('SNDK', -11.6, 20e6, 89, 'SNDK-USDT-SWAP', 'stock')],
+    bybit: [row('SNDK', 594, 1000e6)] });
+  assert.equal(x.conflict, true);
+  assert.equal(x.sv, 'okx');
+  assert.equal(x.qv, 20e6);
+  assert.equal(G.whyMuted(x, ['4h'], {}), 'market');
+  for (const cat of ['stock', 'comm', 'unknown']) {
+    const it = { ...weakItem('SNDK', ['1h']), cat };
+    const [rec] = G.shadowOf(G.emptyGainer(), [it], T).map(parseShadow);
+    assert.notEqual(rec.c, '加密');
+    assert.equal(rec.paper, undefined);
+    assert.equal(G.whyMuted(it, ['4h'], {}), 'market');
+  }
+});
+
+test('1H 模擬採當下資料、同幣每套獨立冷卻 72h，仍然不發 Telegram', () => {
+  const st = G.emptyGainer();
+  const at = t => weakItem('A', ['1h'], t - H);
+  const a = at(T);
+  assert.deepEqual(G.applyScan(st, [a], T), []);
+  const [first] = G.shadowOf(st, [a], T);
+  assert.equal(parseShadow(first).paper.start, T + H);
+  const b = at(T + 12 * H); b.weakOld = b.weak;
+  const both = G.shadowOf(st, [b], T + 12 * H);
+  assert.deepEqual(both.map(r => [r.k, r.paper]), [['gnew', undefined], ['gold', 1]]);
+  assert.equal(G.shadowOf(st, [at(T + 72 * H)], T + 72 * H)[0].paper, 1);
+  for (const it of [weakItem('B', ['4h', '1h']), { ...a, tags: ['wake'] },
+    { ...a, conflict: true }, at(T - H), { ...a, incompleteSignal: true }])
+    assert.ok(G.shadowOf(G.emptyGainer(), [it], T).every(r => !r.paper));
+  assert.equal(G.shadowOf(G.emptyGainer(), [a], T, G.GAINER, T + H)[0].paper, undefined);
+  assert.equal(parseShadow({ ...first, model: undefined }).paper, undefined);
+});
+
+function paperFixture() {
+  const [row] = G.shadowOf(G.emptyGainer(), [weakItem('X', ['1h'])], T);
+  const r = parseShadow({ ...row, peak: 110 });
+  const bars = new Map(), rates = new Map();
+  for (let i = 0; i <= 72; i++) {
+    const t = T + i * H;
+    bars.set(t, [t, i ? 100 : 130, i ? 101 : 131, 99, 100]);
+    if (!(i % 8)) rates.set(t, -0.001);
+  }
+  return { r, bars, rates };
+}
+
+test('1H 前向採下一整點開盤，空方付負費率，成本壓力測試，結果不可被覆寫', () => {
+  const { r, bars, rates } = paperFixture();
+  r.m = { 72: [0, 0, 0] };
+  settlePaper(r, bars, rates, T + 72 * H);
+  assert.equal(isDone(r, T + 72 * H), false);
+  settlePaper(r, bars, rates, T + 73 * H);
+  assert.equal(r.paper.entry, 100);
+  assert.equal(r.paper.funding, -0.09);
+  assert.equal(r.paper.net, -0.11);
+  assert.equal(r.paper.stress, -0.14);
+  assert.equal(isDone(r, T + 73 * H), true);
+  settlePaper(r, bars, new Map(), T + 74 * H);
+  assert.equal(r.paper.status, 'done');
+  const s = summarize([r], T + 74 * H);
+  assert.equal(s.win.all.paper[1].n, 1);
+  assert.match(renderMd(s), /前向模擬/);
+});
+
+test('缺價、無費率、跳過停損均不可計入有效勝率；缺資料重試至 84h', () => {
+  const { r, bars, rates } = paperFixture();
+  settlePaper(r, bars, null, T + 74 * H);
+  assert.equal(r.paper.net, undefined);
+  rates.delete(T + 8 * H);
+  settlePaper(r, bars, rates, T + 75 * H);
+  assert.equal(r.paper.status, 'pending');
+  assert.equal(isDone(r, T + 85 * H), true);
+  const bad = paperFixture();
+  bad.bars.delete(T + 40 * H);
+  settlePaper(bad.r, bad.bars, bad.rates, T + 73 * H);
+  assert.equal(bad.r.paper.status, 'pending');
+  const gap = paperFixture();
+  gap.r.pk = 99;
+  settlePaper(gap.r, gap.bars, gap.rates, T + 73 * H);
+  const s = paperStats([gap.r, r, bad.r])[1];
+  assert.equal(s.invalid, 1); assert.equal(s.pending, 2); assert.equal(s.n, 0); assert.equal(s.avg, null);
+});
+
+test('2R 部分平倉後只計半倉費率，跳空停損按開盤，回撤按平倉時間', () => {
+  const { r, bars, rates } = paperFixture();
+  for (let i = 1; i <= 8; i++) {
+    const t = T + i * H;
+    bars.set(t, [t, i === 1 ? 100 : 80, i === 1 ? 101 : 81, 79, 80]);
+  }
+  bars.set(T + 9 * H, [T + 9 * H, 105, 106, 98, 99]);
+  settlePaper(r, bars, rates, T + 73 * H);
+  assert.equal(r.paper.funding, -0.004);
+  assert.equal(r.paper.net, 0.726);
+  const done = (end, net) => ({ k: 'gold', paper: { v: 1, status: 'done', end, net, stress: net - 0.2 } });
+  const a = paperStats([done(3, 2), done(2, -3), done(1, -1), done(2, 1)])[0];
+  assert.equal(a.dd, 3); assert.equal(a.pf, 0.75); assert.equal(a.avg, -0.25);
+});
+
+test('資金費來源檢查市場、已結算費率和重複時間', async () => {
+  const ok = ['okx', 'X-USDT-SWAP'], bg = ['bitget', 'XUSDT'];
+  const rate = { instId: ok[1], fundingTime: String(T), realizedRate: '-0.001', fundingRate: '0.0007' };
+  const fake = (...data) => async () => ({ code: '0', data });
+  assert.equal((await fundingHistory(ok, fake(rate))).get(T), -0.001);
+  assert.equal(await fundingHistory(ok, fake(rate, rate)), null);
+  assert.equal(await fundingHistory(ok, fake({ ...rate, realizedRate: '' })), null);
+  const f = await fundingHistory(bg, async () => ({ code: '00000', data: [{ ...rate, symbol: bg[1] }] }));
+  assert.equal(f.get(T), 0.0007);
+});
+
+test('同根碰賣出限價與停損採保守損失；舊版紀錄不混入新版掛單', () => {
+  assert.deepEqual(simPlan(100, 105, new Map([[T, [T, 99, 106, 98, 100]]]), T), [-1.04, '停損']);
+  assert.deepEqual(simPlan(100, 105, new Map([[T, [T, 110, 111, 98, 100]]]), T), [-2.04, '停損']);
+  const old = { k: 'gplan', c: '加密', e: 1, t: T, pr: [0, '未成交'] };
+  assert.equal(summarize([old], T).win.all.plan.length, 0);
 });

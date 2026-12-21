@@ -232,3 +232,17 @@ test('日線金叉：狀態標記獨立（不會讀到 4H 的狀態）、推播�
   assert.match(t4, /【4H 金叉】/);
   assert.match(t4, /interval=240/);
 });
+
+test('新版金叉掛回踩前不持倉，死叉撤單，成交同根高點不可拿來提前獲利', () => {
+  const it = { close: 120, ema: 100, atr: 10, stopPx: 95, t: 0 };
+  const bars = [[120,125,115,119],[118,123,99,102],[102,105,100,104]]
+    .map(([o,h,l,c], i) => ({ o,h,l,c,t:(i+1)*H4 }));
+  assert.equal(C.crossRule(it, bars.slice(0, 1), [99], -1).why, '等回踩');
+  assert.equal(C.crossRule(it, bars, [99,99,99], 0).why, '未成交');
+  const r = C.crossRule(it, bars, [99,99,99], 2);
+  assert.equal(r.entry, 100); assert.equal(r.fillBar, 2);
+  assert.equal(r.half, false); assert.equal(r.why, '死叉'); assert.equal(r.r, 0.76);
+  assert.equal(C.crossRule(it, bars.slice(1), [99,99], -1).why, '缺 K');
+  for (const flag of [{ stock: true }, { late: 1 }, { stopPx: 101 }])
+    assert.equal(C.crossEntry({ ...it, ...flag }), null);
+});

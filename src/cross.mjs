@@ -112,6 +112,30 @@ export function dayAtr(bars, i, cfg = CROSS, days = 14) {
   return sum / days;
 }
 
+// 發送和追蹤共用同一個進場價。EMA 固定在訊號當下，掛單到死叉或追蹤期滿。
+export function crossEntry(x) {
+  if (x.late || x.stock) return null;
+  const limit = x.atr > 0 && x.ema > 0 && x.close - x.ema > x.atr;
+  const price = limit ? x.ema : x.close;
+  return price > x.stopPx && x.stopPx > 0 ? { price, limit } : null;
+}
+
+export function crossRule(it, post, ema, deadIndex, cfg = CROSS) {
+  const plan = crossEntry(it);
+  const skip = why => ({ why, r: null, open: false });
+  if (!plan) return skip('僅觀察');
+  if (post.some((b, i) => b.t !== it.t + (i + 1) * cfg.barMs)) return skip('缺 K');
+  const at = plan.limit ? post.findIndex(b => b.l <= plan.price) : 0;
+  if (at < 0 || (deadIndex >= 0 && deadIndex < at))
+    return skip(deadIndex >= 0 || post.length >= cfg.trackBars ? '未成交' : '等回踩');
+  const path = post.slice(at);
+  // 回踩當根無法證明高點在成交後。僅採收盤確認的上行，保留整根的停損風險。
+  if (plan.limit && path[0].o > plan.price)
+    path[0] = { ...path[0], h: Math.max(plan.price, path[0].c) };
+  const sim = simRule(1, plan.price, it.stopPx, path, ema.slice(at), undefined, deadIndex - at);
+  return sim && { ...sim, entry: plan.price, fillBar: at + 1 };
+}
+
 /* A 級追蹤：用金叉之後已收盤的 4H K 重新計算現況 */
 export function trackItem(it, bars, cfg = CROSS) {
   const i = bars.findIndex(b => b.t === it.t);
@@ -132,7 +156,9 @@ export function trackItem(it, bars, cfg = CROSS) {
     still: I.ema[lastIdx] > I.sma[lastIdx],
     deadT: dead != null ? bars[dead].t : null,
     deadRet: dead != null ? (bars[dead].c / it.close - 1) * 100 : null,
-    rule: simRule(1, it.close, it.stopPx, post, I.ema.slice(i + 1, i + 1 + post.length))
+    rule: it.ruleVersion === 2
+      ? crossRule(it, post, I.ema.slice(i + 1, lastIdx + 1), dead == null ? -1 : dead - i - 1, cfg)
+      : simRule(1, it.close, it.stopPx, post, I.ema.slice(i + 1, lastIdx + 1))
   };
 }
 
@@ -145,7 +171,7 @@ export function applyScan(state, found, latestT, nowMs, cfg = CROSS) {
   const newA = [], newB = [];
   for (const c of found) {
     if (known.has(c.key)) continue;
-    const item = { ...c, late: Math.round((latestT - c.t) / cfg.barMs), closedMkt: c.stock && weekendClosed(c.t + cfg.barMs, 'stock') };
+    const item = { ...c, ruleVersion: 2, late: Math.round((latestT - c.t) / cfg.barMs), closedMkt: c.stock && weekendClosed(c.t + cfg.barMs, 'stock') };
     if (c.grade === 'A') { newA.push(item); state.active.push({ ...item, bars: 0, last: c.close, lastT: c.t, ret: 0, mfe: 0, mae: 0, still: true, deadT: null, deadRet: null }); }
     else newB.push(item);
   }
@@ -167,7 +193,7 @@ export function applyScan(state, found, latestT, nowMs, cfg = CROSS) {
   return { newA: sortItems(newA), newB, closed };
 }
 function pickClosed(it) {
-  const k = ['key', 'sym', 'base', 'stock', 't', 'close', 'volx', 'px200', 'spread', 'ret', 'mfe', 'mae', 'deadT', 'deadRet', 'rule'];
+  const k = ['key', 'sym', 'base', 'stock', 't', 'close', 'volx', 'px200', 'spread', 'ret', 'mfe', 'mae', 'deadT', 'deadRet', 'rule', 'ruleVersion'];
   return Object.fromEntries(k.map(x => [x, it[x]]));
 }
 const sortItems = a => a.sort((x, y) => (x.stock - y.stock) || (y.volx || 0) - (x.volx || 0));
@@ -187,7 +213,7 @@ export function crossStats(closed) {
     rwin: rr.length ? rr.filter(v => v > 0).length / rr.length : null
   };
 }
-const rTxt = x => x?.rule?.r == null ? '—' : `${x.rule.r >= 0 ? '+' : ''}${x.rule.r.toFixed(2)}R${x.rule.open ? '（持有中）' : `（${x.rule.why}）`}`;
+const rTxt = x => x?.rule?.r == null ? (x?.rule?.why || '—') : `${x.rule.r >= 0 ? '+' : ''}${x.rule.r.toFixed(2)}R${x.rule.open ? '（持有中）' : `（${x.rule.why}）`}`;
 
 /* ---------------- 文字 ---------------- */
 export const binanceTv = (sym, cfg = CROSS) => `https://www.tradingview.com/chart/?symbol=${encodeURIComponent('BINANCE:' + sym)}&interval=${cfg.tv}`;
@@ -206,10 +232,12 @@ export function crossAlertText(newA, newB, latestT, url = '', cfg = CROSS, nth =
     L.push(`${link(x.base, binanceTv(x.sym, cfg))}${tags(x)} 收 ${fmtP(x.close)}｜量 ${x.volx}x｜距 SMA200 ${sg(x.px200)}${nthTag(nth, x.base)}`);
     L.push(`  上穿 ${sg(x.spread, 2)}｜近 ${cfg.stopBars} 根低點 ${fmtP(x.stopPx)}（-${x.stopPct.toFixed(1)}%）｜24h 成交額 ${money(x.qv24h)}`);
     if (opts.risk) {
-      const far = x.atr > 0 && x.ema > 0 && x.close - x.ema > x.atr;   /* 離 EMA20 超過 1 倍日 ATR：不追，掛回踩 */
-      const extra = far ? `｜離 EMA20 已超過 1 倍日 ATR，不追，掛 ${fmtP(x.ema)} 等回踩` : '';
-      const c = cardLine(1, far ? x.ema : x.close, x.stopPx, opts.risk, extra);
-      if (c) L.push(c);
+      const plan = crossEntry(x);
+      if (!plan) { L.push('  僅觀察，略過延遲訊號、代幣化股票或無效停損。'); return; }
+      const far = plan.limit;
+      const extra = far ? `｜離 EMA20 已超過 1 倍日 ATR，不追，掛 ${fmtP(x.ema)} 等回踩，死叉或追蹤期滿撤單` : '';
+      const c = cardLine(1, plan.price, x.stopPx, opts.risk, extra);
+      if (c) L.push(c.replace('下單卡', '模擬下單卡'));
     }
   });
   if (newA.length > cfg.maxLines) L.push(`另有 ${newA.length - cfg.maxLines} 檔，見清單頁`);
@@ -247,7 +275,13 @@ export function crossMarkdown(state, { nowMs, warnings = [], note = '' }, cfg = 
   L.push(`## 成績（已結算 ${state.closed.length}）`);
   if (st) {
     L.push(`死叉收盤出場（${cfg.trackBars} 根內沒死叉就用第 ${cfg.trackBars} 根收盤），未扣手續費：${st.n} 筆，勝率 ${(st.win * 100).toFixed(0)}%，每筆平均 ${sg(st.avg, 2)}${st.pf != null ? `，獲利因子 ${st.pf.toFixed(2)}` : ''}`);
-    if (st.rn) L.push(`照規則交易（停損＝近 ${cfg.stopBars} 根低點、2R 平一半後停損移到成本、剩下收盤跌破 EMA20 出場、最多 ${cfg.trackBars} 根，扣 0.2% 成本）：${st.rn} 筆，勝率 ${(st.rwin * 100).toFixed(0)}%，每筆平均 ${st.ravg >= 0 ? '+' : ''}${st.ravg.toFixed(2)}R`);
+    for (const v of [2, 1]) {
+      const group = state.closed.filter(x => (x.ruleVersion || 1) === v);
+      const s = crossStats(group);
+      if (!s) continue;
+      const title = v === 2 ? '新版模擬（含 EMA20 回踩、死叉出場）' : '舊版模擬（收盤進場）';
+      L.push(`${title}：${s.rn} 筆有結果，${group.length - s.rn} 筆無交易或缺資料${s.rn ? `，勝率 ${(s.rwin * 100).toFixed(1)}%，平均 ${s.ravg.toFixed(2)}R` : ''}。扣 0.2% 成本。`);
+    }
     L.push('');
     L.push('| 金叉 K | 標的 | 出場報酬 | 照規則 | 最大漲／跌 |');
     L.push('|---|---|---|---|---|');
