@@ -1,0 +1,3 @@
+{"model":2,"cat":"stock","conflict":true,"observed":1798066897265,"t":1798066800000,"k":"gnew","b":"GPRO","key":"GPRO","tfs":["1h"],"c":0.6846,"brk":0.6927,"peak":0.7982,"avoid":1,"tags":["spike","layout"],"src":["okx","GPRO-USDT-SWAP"]}
+{"model":2,"cat":"stock","conflict":true,"observed":1798066897265,"t":1798066800000,"k":"gold","b":"GPRO","key":"GPRO","tfs":["1h"],"c":0.6846,"brk":0.6927,"peak":0.7982,"avoid":1,"tags":["spike","layout"],"src":["okx","GPRO-USDT-SWAP"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1798066897265,"paper":1,"t":1798066800000,"k":"gold","b":"Q","key":"Q","tfs":["1h"],"c":0.032287,"brk":0.033282,"peak":0.036292,"avoid":0,"tags":["spike"],"src":["bitget","QUSDT"]}
