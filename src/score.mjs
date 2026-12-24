@@ -8,7 +8,7 @@
    - 超額＝報酬減掉同一段時間 BTC（加密）或 QQQ（股票）的報酬，用來分辨「訊號本身有效」還是「只是大盤在漲跌」。
    - 勝率扣 0.2% 來回成本。
    ============================================================ */
-import { paperStats } from './forward.mjs';
+import { paperStats, paperCuts } from './forward.mjs';
 import zlib from 'node:zlib';
 import { simRule, ruleStats } from './rule.mjs';
 
@@ -174,8 +174,14 @@ export function parseShadow(d) {
     Object.assign(base, { model: 2, conflict: !!d.conflict, observed: d.observed });
     if (d.paper === 1 && d.k !== 'gplan' && c === '加密' && !d.conflict && !d.avoid &&
         d.tfs?.length === 1 && d.tfs[0] === '1h' && d.peak > 0 &&
-        d.observed >= d.t && d.observed < d.t + H)
-      base.paper = { v: 1, start: d.t + H, status: 'pending' };
+        d.observed >= d.t && d.observed < d.t + H) {
+      const o = d.oi4;
+      const oi4 = o && o.from >= d.t - 5 * H && o.from < d.t - 4 * H &&
+        o.to >= d.t - H && o.to < d.t && Math.abs(o.to - o.from - 4 * H) <= H / 4 &&
+        Number.isFinite(o.change) && o.change > -1 ? o : null;
+      base.paper = { v: 1, start: d.t + H, status: 'pending', oi4,
+        paired: typeof d.paired === 'boolean' ? d.paired : null };
+    }
   }
   if (d.k === 'gplan') return { ...base, lim: d.lim, sl: d.sl };
   return { ...base, ...(d.peak > 0 ? { pk: d.peak } : {}) };
@@ -312,12 +318,13 @@ export function regimeFn(btc1h) {
   const bars = [...by.entries()].filter(([, g]) => g.length === 4).sort((a, b) => a[0] - b[0])
     .map(([t, g]) => ({ t, c: g.sort((x, y) => x[0] - y[0])[3][4] }));
   const st = new Map(), k = 2 / 21;
-  let ema = null;
+  let ema = null, count = 0;
   bars.forEach((b, i) => {
-    if (i && b.t - bars[i - 1].t !== H4) { ema = null; }   /* 缺 K 就重新暖身 */
+    if (i && b.t - bars[i - 1].t !== H4) { ema = null; count = 0; }   /* 缺 K 就重新暖身 */
     ema = ema == null ? b.c : b.c * k + ema * (1 - k);
-    const win = bars.slice(Math.max(0, i - 29), i + 1);
-    if (win.length === 30 && win[29].t - win[0].t === 29 * H4) { const sma = win.reduce((a, x) => a + x.c, 0) / 30; if (i >= 49) st.set(b.t, ema > sma ? 'bull' : 'bear'); }
+    if (++count < 50) return;
+    const sma = bars.slice(i - 29, i + 1).reduce((a, x) => a + x.c, 0) / 30;
+    st.set(b.t, ema > sma ? 'bull' : 'bear');
   });
   return t => st.get(Math.floor(t / H4) * H4 - H4) ?? null;
 }
@@ -459,7 +466,7 @@ export function summarize(recs, now) {
       const fl = g.filter(r => r.pr[1] !== '未成交');
       plan.push({ k, sig: g.length, fill: Math.round(fl.length / g.length * 1000) / 10, stop: fl.filter(r => r.pr[1] === '停損').length, ...ruleStats(fl.map(r => r.pr[0])) });
     }
-    win[key] = { n: rs.length, kinds, feats, marks, shapes, regime, rule, plan, paper };
+    win[key] = { n: rs.length, kinds, feats, marks, shapes, regime, rule, plan, paper, cuts: paperCuts(windowRows) };
   }
   const recent = recs.filter(r => r.m && r.m[4]).sort((a, b) => b.t - a.t).slice(0, 120).map(r => ({
     k: r.k, b: r.b, c: r.c, t: r.t, v: (r.v || [])[0] || null, x: r.x ?? r.xs ?? null, ch: r.ch ?? null, tg: (r.tg || []).filter(x => x !== '自選').slice(0, 3), w: (r.tg || []).includes('自選') ? 1 : 0,
@@ -488,6 +495,19 @@ export function renderMd(sum) {
     L.push('| ' + row.join(' | ') + ' |');
   }
   L.push('', '只收新版上線後的加密單獨 1H，排除勿空與市場衝突。同幣每套 72h 首筆，下一整點開盤模擬，扣 0.2% 與估算資金費。兩套重疊不可合計。缺 K 或缺費率不計入淨均值。回撤按出場時段、每筆等風險計，未含浮虧。', '');
+  if (w.cuts?.length) {
+    const labels = { btc: 'BTC 4H', oi: 'OI 4h', rate: '前次費率', pair: '新舊同時入選' };
+    const keys = { bull: '金叉中', bear: '死叉中', up: '正', down: '負', flat: '零', both: '是', only: '否', na: '未知' };
+    L.push('### 1H 分組對照（僅完整結算）', '',
+      '| 因子 | 分組 | 規則 | 筆數 | 幣種 | 天數 | 勝率 | 淨均值 | 成本 0.5% | 去最佳一筆 |',
+      '|---|---|---|---:|---:|---:|---:|---:|---:|---:|');
+    for (const x of w.cuts) {
+      const row = [labels[x.factor], keys[x.key], x.k === 'gold' ? '舊版' : '新版', x.n, x.coins, x.days,
+        x.win.toFixed(1) + '%', fmt(x.avg), fmt(x.stress), fmt(x.ex1)];
+      L.push('| ' + row.join(' | ') + ' |');
+    }
+    L.push('', '各維度單獨比較，同時入選會重疊。OI 看訊號前 5h 到前 1h 的同合約數量變化，費率看訊號前已結算值。缺分組資料歸未知，樣本少於 30 筆僅觀察。', '');
+  }
   L.push('## 各訊號（全部期間，持有 24 小時）', '', '| 訊號 | 類別 | 筆數 | 獨立時段 | 平均 | 中位數 | 勝率 | 超額 | 反向做空 | 前後一致 |', '|---|---|---:|---:|---:|---:|---:|---:|---:|---|');
   for (const r of w.kinds) {
     const s = r.h[24];
@@ -541,5 +561,11 @@ export function renderMd(sum) {
 }
 const MA = '<!-- SCORE_STATE', MB = 'SCORE_STATE -->';
 export function embedScore(md, state) {
-  return `${md}\n\n${MA}\n${zlib.gzipSync(Buffer.from(JSON.stringify(state))).toString('base64')}\n${MB}\n`;
+  // 預留 Issue 長度空間。只縮減畫面近期明細，保留全部統計和磁碟紀錄。
+  let view = state;
+  for (;;) {
+    const body = `${md}\n\n${MA}\n${zlib.gzipSync(Buffer.from(JSON.stringify(view))).toString('base64')}\n${MB}\n`;
+    if (body.length <= 64000 || !view.recent?.length) return body;
+    view = { ...view, recent: view.recent.slice(0, Math.max(0, view.recent.length - 20)) };
+  }
 }
