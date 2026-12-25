@@ -1,3 +1,4 @@
 {"model":2,"cat":"crypto","conflict":false,"observed":1798146091761,"paper":1,"t":1798146000000,"k":"gnew","b":"UNITAS","key":"UNITAS","tfs":["1h"],"c":0.047,"brk":0.0473,"peak":0.055,"avoid":0,"tags":[],"src":["bitget","UNITASUSDT"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798146091761,"paper":1,"t":1798146000000,"k":"gold","b":"UNITAS","key":"UNITAS","tfs":["1h"],"c":0.047,"brk":0.0473,"peak":0.055,"avoid":0,"tags":[],"src":["bitget","UNITASUSDT"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798171306423,"paper":1,"t":1798171200000,"k":"gold","b":"UP","key":"UP","tfs":["1h"],"c":0.04716,"brk":0.0475,"peak":0.0549,"avoid":0,"tags":["spike"],"src":["okx","UP-USDT-SWAP"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1798189281700,"t":1798189200000,"k":"gold","b":"UNITAS","key":"UNITAS","tfs":["1h"],"c":0.0481,"brk":0.0489,"peak":0.055,"avoid":0,"tags":["spike"],"src":["bitget","UNITASUSDT"]}
