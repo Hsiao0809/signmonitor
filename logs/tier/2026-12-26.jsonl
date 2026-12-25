@@ -1,0 +1,1 @@
+{"time":"2026-12-26T00:00+08:00","run":"51809958438","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":822},{"k":"cross","chars":415},{"k":"events","chars":177}],"deferred":[],"muted":[{"k":"quiet","chars":247},{"k":"pre","chars":1718}],"resonance":[{"base":"EGLD","early":["pre","pre","hourly","pre","hourly","quiet"],"confirm":["cross"]}],"digest":[],"pending":3}
