@@ -1,3 +1,4 @@
 {"model":2,"cat":"crypto","conflict":false,"observed":1798477296796,"paper":1,"t":1798477200000,"k":"gold","b":"BAN","key":"BAN","tfs":["1h"],"c":0.06661,"brk":0.06878,"peak":0.07188,"avoid":0,"tags":["spike"],"src":["bitget","BANUSDT"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798480886162,"paper":1,"t":1798480800000,"k":"gold","b":"ICNT","key":"ICNT","tfs":["1h"],"c":0.2814,"brk":0.2818,"peak":0.3084,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798491683893,"paper":1,"t":1798491600000,"k":"gold","b":"HOME","key":"HOME","tfs":["1h"],"c":0.013353,"brk":0.013524,"peak":0.016787,"avoid":0,"tags":["spike"],"src":["okx","HOME-USDT-SWAP"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1798498882405,"paper":1,"t":1798498800000,"k":"gold","b":"BANK","key":"BANK","tfs":["1h"],"c":0.01784,"brk":0.01854,"peak":0.02095,"avoid":0,"tags":["spike"],"src":["bitget","BANKUSDT"]}
