@@ -1,1 +1,3 @@
 {"model":2,"cat":"crypto","conflict":false,"observed":1798560111689,"paper":1,"t":1798560000000,"k":"gold","b":"BANANA","key":"BANANA","tfs":["1h"],"c":3.185,"brk":3.229,"peak":3.556,"avoid":0,"tags":["spike"],"src":["bitget","BANANAUSDT"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1798567285550,"t":1798567200000,"k":"gnew","b":"MAGMA","key":"MAGMA","tfs":["1h"],"c":3.47298,"brk":3.48623,"peak":5.05,"avoid":0,"tags":["spike"],"src":["bitget","MAGMAUSDT"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1798567285550,"t":1798567200000,"k":"gold","b":"MAGMA","key":"MAGMA","tfs":["1h"],"c":3.47298,"brk":3.48623,"peak":5.05,"avoid":0,"tags":["spike"],"src":["bitget","MAGMAUSDT"]}
