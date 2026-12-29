@@ -4,3 +4,4 @@
 {"model":2,"cat":"crypto","conflict":false,"observed":1798498882405,"paper":1,"t":1798498800000,"k":"gold","b":"BANK","key":"BANK","tfs":["1h"],"c":0.01784,"brk":0.01854,"peak":0.02095,"avoid":0,"tags":["spike"],"src":["bitget","BANKUSDT"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798513292937,"t":1798513200000,"k":"gold","b":"MAGMA","key":"MAGMA","tfs":["1h"],"c":0.92854,"brk":1.01564,"peak":1.3375,"avoid":0,"tags":["spike"],"src":["bitget","MAGMAUSDT"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798534892261,"t":1798534800000,"k":"gold","b":"HOME","key":"HOME","tfs":["1h"],"c":0.012814,"brk":0.013141,"peak":0.016787,"avoid":0,"tags":["spike"],"src":["okx","HOME-USDT-SWAP"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1798556495813,"t":1798556400000,"k":"gold","b":"ICNT","key":"ICNT","tfs":["1h"],"c":0.3765,"brk":0.3809,"peak":0.4269,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
