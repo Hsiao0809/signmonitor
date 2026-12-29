@@ -1,1 +1,2 @@
 {"time":"2026-12-30T00:00+08:00","run":"52556829974","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":3706},{"k":"dormant","chars":349},{"k":"cross","chars":1008},{"k":"events","chars":1059}],"deferred":[],"muted":[{"k":"quiet","chars":665},{"k":"pre","chars":1723}],"resonance":[],"digest":[],"pending":3}
+{"time":"2026-12-30T01:00+08:00","run":"52568082373","mode":"tiered","sent":"tiered","immediate":[{"k":"hourly","chars":1305},{"k":"dormant","chars":355}],"deferred":[],"muted":[{"k":"pre","chars":1708}],"resonance":[],"digest":[],"pending":3}
