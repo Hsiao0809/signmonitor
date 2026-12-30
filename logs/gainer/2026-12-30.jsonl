@@ -7,3 +7,5 @@
 {"model":2,"cat":"crypto","conflict":false,"observed":1798588913330,"paper":1,"t":1798588800000,"k":"gnew","b":"BANANA","key":"BANANA","tfs":["1h"],"c":3.362,"brk":3.451,"peak":4.032,"avoid":0,"tags":["spike"],"src":["bitget","BANANAUSDT"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798621286064,"paper":1,"t":1798621200000,"k":"gnew","b":"YB","key":"YB","tfs":["1h"],"c":0.06716,"brk":0.06744,"peak":0.07586,"avoid":0,"tags":["spike"],"src":["okx","YB-USDT-SWAP"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798621286064,"paper":1,"t":1798621200000,"k":"gold","b":"YB","key":"YB","tfs":["1h"],"c":0.06716,"brk":0.06744,"peak":0.07586,"avoid":0,"tags":["spike"],"src":["okx","YB-USDT-SWAP"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1798624884849,"t":1798624800000,"k":"gold","b":"MAGMA","key":"MAGMA","tfs":["1h"],"c":4.20541,"brk":4.25377,"peak":5.05,"avoid":0,"tags":["spike"],"src":["bitget","MAGMAUSDT"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1798624884849,"t":1798624800000,"k":"gold","b":"BANANA","key":"BANANA","tfs":["1h"],"c":4.755,"brk":5.158,"peak":7.37,"avoid":0,"tags":["spike"],"src":["bitget","BANANAUSDT"]}
