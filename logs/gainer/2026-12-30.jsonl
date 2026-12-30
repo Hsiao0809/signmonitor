@@ -11,3 +11,4 @@
 {"model":2,"cat":"crypto","conflict":false,"observed":1798624884849,"t":1798624800000,"k":"gold","b":"BANANA","key":"BANANA","tfs":["1h"],"c":4.755,"brk":5.158,"peak":7.37,"avoid":0,"tags":["spike"],"src":["bitget","BANANAUSDT"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798635691609,"paper":1,"t":1798635600000,"k":"gold","b":"RED","key":"RED","tfs":["1h"],"c":0.1347,"brk":0.1383,"peak":0.1668,"avoid":0,"tags":["spike"],"src":["bitget","REDUSDT"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798639281692,"paper":1,"t":1798639200000,"k":"gold","b":"ACU","key":"ACU","tfs":["1h"],"c":0.10993,"brk":0.11705,"peak":0.13598,"avoid":0,"tags":["spike"],"src":["okx","ACU-USDT-SWAP"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1798642896019,"paper":1,"t":1798642800000,"k":"gnew","b":"RED","key":"RED","tfs":["1h"],"c":0.1243,"brk":0.1293,"peak":0.1668,"avoid":0,"tags":["spike"],"src":["bitget","REDUSDT"]}
