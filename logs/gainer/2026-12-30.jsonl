@@ -4,3 +4,4 @@
 {"model":2,"cat":"crypto","conflict":false,"observed":1798574509363,"t":1798574400000,"k":"gnew","b":"ICNT","key":"ICNT","tfs":["4h"],"c":0.3494,"brk":0.3554,"peak":0.4269,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798574509363,"t":1798574400000,"k":"gold","b":"ICNT","key":"ICNT","tfs":["4h"],"c":0.3494,"brk":0.3554,"peak":0.4269,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798574509363,"t":1798574400000,"k":"gplan","b":"ICNT","key":"ICNT","tfs":["4h"],"c":0.3494,"brk":0.3554,"peak":0.4269,"lim":0.3524,"sl":0.4121,"qv":24078527,"push":1,"avoid":0,"tags":["spike"],"src":["bitget","ICNTUSDT"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1798588913330,"paper":1,"t":1798588800000,"k":"gnew","b":"BANANA","key":"BANANA","tfs":["1h"],"c":3.362,"brk":3.451,"peak":4.032,"avoid":0,"tags":["spike"],"src":["bitget","BANANAUSDT"]}
