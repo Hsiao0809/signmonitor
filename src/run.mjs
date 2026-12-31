@@ -319,8 +319,11 @@ async function main() {
       fs.writeFileSync(path.join(outDir, 'dormant-body.md'), DM.dormantBody(dstate, { nowMs, warnings: dw, note: dnote }, t => T.render(t, 'md')));
     } catch (e) { hw.push(`沉睡甦醒判斷失敗：${e.message}`); }
   }
-  if (doHourly && a['oi-dir'] && dpairs?.length) {
-    try { OI.appendOI(a['oi-dir'], Math.floor(Date.now() / HOUR) * HOUR, await OI.snapshotOI(dpairs)); }
+  if (doHourly && a['oi-dir']) {
+    try {
+      const snap = await OI.snapshotOI(dpairs || []);
+      OI.appendOI(a['oi-dir'], Math.floor(snap.captured / HOUR) * HOUR, snap);
+    }
     catch (e) { console.log(`oi warning: ${e.message}`); }
   }
 
@@ -368,6 +371,12 @@ async function main() {
       /* 新舊轉弱規則並行紀錄（含沒推播的勿空），給訊號成績比較；寫到 logs/gainer/（台灣日期），由 workflow commit 回 repo */
       try {
         const sh = GN.shadowOf(gstate, r.items, gHour, GN.GAINER, Date.now());
+        if (a['oi-dir'] && sh.some(r => r.paper)) {
+          try {
+            const lookup = OI.priorOI(a['oi-dir'], gHour);
+            for (const r of sh) if (r.paper) r.oi4 = lookup(r.src);
+          } catch (e) { gw.push('前向 OI 缺資料：' + e.message); }
+        }
         if (sh.length) {
           const dir = a['gainer-log'] || 'logs/gainer';
           fs.mkdirSync(dir, { recursive: true });

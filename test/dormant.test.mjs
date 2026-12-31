@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as DM from '../src/dormant.mjs';
-import { appendOI } from '../src/oi.mjs';
+import { appendOI, snapshotOI, priorOI } from '../src/oi.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -92,4 +92,38 @@ test('OI 紀錄：同一小時不重寫', () => {
   const f = fs.readFileSync(path.join(dir, '2026-10-21.jsonl'), 'utf8').trim().split('\n');
   assert.equal(f.length, 2);
   assert.deepEqual(JSON.parse(f[0]).bitget.BTC, [9e8, 0.0001]);
+});
+
+test('OI 數量包含單邊上架的合約，與舊版美元價值、缺失費率分開', async () => {
+  const fake = async url => url.includes('okx') ?
+    { data: [{ instId: 'A-USDT-SWAP', oi: '80', oiUsd: '300' }, { instId: 'A-USD-SWAP', oi: '7' }] } :
+    { data: [{ symbol: 'AUSDT', holdingAmount: '10', markPrice: '8', fundingRate: '' },
+      { symbol: 'BUSDT', holdingAmount: '23' }] };
+  const snap = await snapshotOI([{ base: 'A', okx: 'A-USDT-SWAP', bitget: 'AUSDT' }], fake);
+  assert.deepEqual(snap.qty, { okx: { 'A-USDT-SWAP': 80 }, bitget: { AUSDT: 10, BUSDT: 23 } });
+  assert.deepEqual(snap.okx, { A: 300 });
+  assert.deepEqual(snap.bitget, { A: [80, null] });
+  const one = await snapshotOI([], url => url.includes('okx') ? Promise.reject(new Error('offline')) : fake(url));
+  assert.equal(one.qty.bitget.BUSDT, 23);
+  assert.deepEqual(one.qty.okx, {});
+});
+
+test('OI 讀取可跨 UTC 日，不取本小時、其他合約、時間偏差過大或舊版快照', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oi-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const end = Date.UTC(2026, 10, 12, 2);
+  const id = ['okx', 'A-USDT-SWAP'];
+  const write = (h, amount, delay = 0) => appendOI(dir, end + h * H, {
+    captured: end + h * H + delay, qty: { okx: { [id[1]]: amount }, bitget: { AUSDT: 9 } }
+  });
+  appendOI(dir, end - 6 * H, { okx: { A: 100 }, bitget: {} });
+  write(-5, 100); write(-4, 100, H / 2); write(0, 400);
+  assert.equal(priorOI(dir, end)(id), null);
+  write(-1, 125);
+  fs.appendFileSync(path.join(dir, '2026-11-12.jsonl'), 'bad json\n');
+  const at = priorOI(dir, end);
+  assert.deepEqual(at(id), { from: end - 5 * H, to: end - H, change: .25 });
+  assert.equal(at(['okx', 'AUSDT']), null);
+  assert.equal(at(['bitget', 'AUSDT']).change, 0);
+  assert.equal(priorOI(dir, end + H)(id), null);
 });

@@ -58,6 +58,10 @@ export function settlePaper(r, bars, rates, now) {
   const entry = path[0].o, risk = r.pk - entry;
   if (!(risk > 0)) { Object.assign(p, { entry, status: 'invalid' }); return; }
   const sim = simRule(-1, entry, r.pk, path);
+  // 排除訊號整點與之後的結算。此欄只做事後分組，不能改變選樣或進出場。
+  const before = [...(rates?.keys() || [])].filter(t => t < r.t && t >= r.t - 8 * H);
+  const asOf = before.length ? Math.max(...before) : null;
+  p.lastRate = asOf == null ? null : { at: asOf, rate: rates.get(asOf) };
   const funding = fundingR(rates, p.start, path, sim, risk);
   // 費率可於結案前重試，不先把缺費率樣本算入淨值。
   Object.assign(p, { entry, base: sim.r, funding, end: p.start + sim.n * H,
@@ -88,4 +92,40 @@ export function paperStats(records) {
       trimmed: avg([...net].sort((a, b) => b - a).slice(Math.ceil(n * .05))),
       pf: losses ? round(wins / losses) : null, dd: n ? round(dd) : null };
   });
+}
+
+// 各維度單獨對照，避免大量交叉篩選後只剩偶然的贏家。每維度保留缺值組。
+const sign = x => !Number.isFinite(x) ? 'na' : x > 0 ? 'up' : x < 0 ? 'down' : 'flat';
+const groups = {
+  btc: r => ['bull', 'bear'].includes(r.rg) ? r.rg : 'na',
+  oi: r => sign(r.paper.oi4?.change),
+  rate: r => sign(r.paper.lastRate?.rate),
+  pair: r => typeof r.paper.paired === 'boolean' ? (r.paper.paired ? 'both' : 'only') : 'na'
+};
+
+export function paperCuts(records) {
+  const done = records.filter(r => r.paper?.v === 1 && r.paper.status === 'done' &&
+    Number.isFinite(r.paper.net) && Number.isFinite(r.paper.stress));
+  const out = [];
+  for (const [factor, classify] of Object.entries(groups)) {
+    for (const k of ['gold', 'gnew']) {
+      const samples = done.filter(r => r.k === k);
+      const buckets = new Map();
+      for (const r of samples) {
+        const key = classify(r);
+        if (!buckets.has(key)) buckets.set(key, []);
+        buckets.get(key).push(r);
+      }
+      for (const key of [...buckets.keys()].sort()) {
+        const xs = buckets.get(key);
+        const returns = xs.map(r => r.paper.net).sort((a, b) => b - a);
+        const n = returns.length;
+        out.push({ factor, k, key, n, coins: new Set(xs.map(r => r.b)).size,
+          days: new Set(xs.map(r => Math.floor((r.t + 8 * H) / (24 * H)))).size,
+          win: round(100 * returns.filter(v => v > 0).length / n), avg: avg(returns),
+          stress: avg(xs.map(r => r.paper.stress)), ex1: avg(returns.slice(1)) });
+      }
+    }
+  }
+  return out;
 }

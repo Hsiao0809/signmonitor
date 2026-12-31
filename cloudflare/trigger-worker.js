@@ -1037,6 +1037,7 @@ var VC={};
 /* ---------- 訊號成績：每筆訊號之後 4／24／72 小時的實際走勢（src/score.mjs） ---------- */
 var SCK={hourly:'盤中爆量',est:'盤中推算',pre:'預警',dormant:'沉睡甦醒',rate:'借幣利率',cross:'4H 金叉',crossd:'日線金叉',gainer:'做空候選轉弱',gnew:'轉弱・新規則（全部）',gnewp:'轉弱・新規則（排除勿空）',gold:'轉弱・舊規則（全部）',goldp:'轉弱・舊規則（排除勿空）',gplan:'4H 轉弱掛單方案（全部）',gplanp:'4H 轉弱掛單方案（符合推播條件）'},SCC={'加密':'crypto','股票':'stock','商品':'comm'};
 var SC=lsg('sm_sc',{w:'all',h:'24'});if(!/^(7|30|all)$/.test(SC.w))SC.w='all';if(!/^(4|24|72)$/.test(SC.h))SC.h='24';
+if(!/^(summary|btc|oi|rate|pair)$/.test(SC.cut))SC.cut='summary';
 function scSeg(k,opts){return '<span class="seg">'+opts.map(function(o){return '<button data-sc="'+k+'" data-v="'+o[0]+'" class="'+(SC[k]===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</span>'}
 /* 樣本不足（<30 筆）的數字灰字 */
 function scV(st,v){var x=pc100(v);return st&&st.n>=30?x:'<span class="cat" title="樣本少於 30 筆，僅供參考">'+(v==null?'—':(v>=0?'+':'')+Number(v).toFixed(1)+'%')+'</span>'}
@@ -1113,14 +1114,31 @@ function score(){
     {l:'獲利因子',n:1,v:function(x){return x.pf==null?'—':x.pf.toFixed(2)}},
     {l:'結算回撤',n:1,v:function(x){return x.dd==null?'—':x.dd.toFixed(2)+'R'}},
     {l:'等待／缺資料／失效',v:function(x){return [x.pending,x.missing,x.invalid].join(' / ')}}];
-  var paper=W.paper?panel('1H 轉弱做空 · 前向模擬 <small>同幣每套 72h 首筆，下一整點進場，含 0.2% 成本及估算資金費。兩套不可相加，樣本少於 30 筆僅供觀察</small>',table('paper',W.paper,paperCols),'fix'):'';
+  var names={bull:'金叉中',bear:'死叉中',up:'正',down:'負',flat:'零',both:'同時',only:'單獨',na:'未知'};
+  var hints={summary:'同幣每套 72h 首筆，下一整點進場，含 0.2% 成本及估算資金費。兩套不可相加',
+    btc:'訊號當時已收盤的 BTC 4H，EMA20 高於 SMA30 為金叉中',
+    oi:'同交易所、同合約持倉量，訊號前 5h 到前 1h 的變化',
+    rate:'訊號前 8h 內，同合約最近一次已結算資金費率',
+    pair:'新舊規則各自冷卻後，同合約同時入選。重疊樣本不可相加'};
+  var cutCols=[
+    {l:'分組',v:function(x){return (x.k==='gold'?'舊版':'新版')+' · '+names[x.key]}},
+    {l:'結算',n:1,v:scN},
+    {l:'幣種／天數',n:1,v:function(x){return x.coins+' / '+x.days}},
+    {l:'淨均值',n:1,v:function(x){return rr(x.avg)}},
+    {l:'勝率',n:1,v:scW},
+    {l:'成本 0.5%',n:1,v:function(x){return rr(x.stress)}},
+    {l:'去最佳一筆',n:1,v:function(x){return rr(x.ex1)}}];
+  var cut=W.cuts?SC.cut:'summary';
+  var switcher=W.cuts?scSeg('cut',[['summary','總表'],['btc','BTC 4H'],['oi','OI'],['rate','費率'],['pair','重疊']]):'';
+  var paper=W.paper?panel('1H 轉弱做空 · 前向模擬 <small>'+hints[cut]+'。少於 30 筆僅供觀察</small>',
+    switcher+(cut==='summary'?table('paper',W.paper,paperCols):table('cuts',W.cuts.filter(function(x){return x.factor===cut}),cutCols,'此期間尚無完整結算，訊號後約 73h 才有結果')),'fix'):'';
   return ctl+'<div class="vs">'+paper+meta+
     panel('做空候選：4H 轉弱掛單方案 <small>新版模擬，同根觸及限價和停損計停損，未計資金費；限價空在收盤與跌破價的中間、掛 12h、停損近 12 根 1H 高點、成交後 72h 平倉。時間範圍跟上面的按鈕，跟持有時間無關</small>',table('scp',pl,plc,'還沒有結果（訊號後 84 小時才有）'),'fix')+
     panel('爆發標記 <small>加密的盤中爆量／推算／預警，11-13 起；回測時候選約 3 成、可略過約 1%、一般約 1 成多</small>',table('scm',mk,mc,'還沒有結果（標記上線後 '+h+' 小時才有）'),'fix')+
     panel('結構標記 <small>盤中爆量／推算／預警，11-15 起；這根 1H 相對前 7 天高低點的位置</small>',table('scs',sk,sc2,'還沒有結果（標記上線後 '+h+' 小時才有）'),'fix')+
     panel('各訊號成績 <small>'+({'7':'近 7 天','30':'近 30 天',all:'全部'})[SC.w]+'，持有 '+h+' 小時</small>',table('sck',kr,kc,'這段期間還沒有結果'),'fix')+
     panel('盤中爆量細分 <small>有這個條件 vs 沒有；超額為負＝比大盤差</small>',table('scf',fr,fc,'這段期間還沒有結果'),'fix')+
-    panel('最近結果 <small>做多報酬，最近 120 筆</small>',table('scr',X.recent,rc,'還沒有結果'),'grow mh')+'</div>'}
+    panel('最近結果 <small>做多報酬，最近 '+X.recent.length+' 筆</small>',table('scr',X.recent,rc,'還沒有結果'),'grow mh')+'</div>'}
 function watch(){
   CNT=null;
   var rec=(D.hourly?D.hourly.recent:[]).filter(hW);

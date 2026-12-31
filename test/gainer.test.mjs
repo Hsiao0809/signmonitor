@@ -332,8 +332,9 @@ test('文字：每檔一個段落，12 檔也能依空行切成不超過上限�
   assert.match(blocks[13], /example\.com/);
 });
 
-import { parseShadow, summarize, isDone, renderMd, simPlan } from '../src/score.mjs';
-import { settlePaper, fundingHistory, paperStats } from '../src/forward.mjs';
+import { gunzipSync } from 'node:zlib';
+import { parseShadow, summarize, isDone, renderMd, simPlan, regimeFn, embedScore } from '../src/score.mjs';
+import { settlePaper, fundingHistory, paperStats, paperCuts } from '../src/forward.mjs';
 
 test('SNDK 型跨市場衝突、商品與未知類別不會觸發推播或前向模擬', () => {
   const [x] = G.mergeBoards({ okx: [row('SNDK', -11.6, 20e6, 89, 'SNDK-USDT-SWAP', 'stock')],
@@ -449,4 +450,76 @@ test('同根碰賣出限價與停損採保守損失；舊版紀錄不混入新�
   assert.deepEqual(simPlan(100, 105, new Map([[T, [T, 110, 111, 98, 100]]]), T), [-2.04, '停損']);
   const old = { k: 'gplan', c: '加密', e: 1, t: T, pr: [0, '未成交'] };
   assert.equal(summarize([old], T).win.all.plan.length, 0);
+});
+
+test('新舊兩套同時通過才記為重疊，拒絕訊號整點以後的 OI', () => {
+  const item = weakItem('A', ['1h']);
+  item.weakOld = item.weak;
+  const picked = G.shadowOf(G.emptyGainer(), [item], T);
+  assert.deepEqual(picked.map(x => parseShadow(x).paper.paired), [true, true]);
+  const oi4 = { from: T - 5 * H, to: T - H, change: 0 };
+  const [d] = picked;
+  assert.deepEqual(parseShadow({ ...d, oi4 }).paper.oi4, oi4);
+  assert.equal(parseShadow({ ...d, oi4: { ...oi4, to: T } }).paper.oi4, null);
+  assert.equal(parseShadow({ ...d, paired: undefined }).paper.paired, null);
+  const state = G.emptyGainer();
+  G.shadowOf(state, [weakItem('A', ['1h'], T - 13 * H)], T - 12 * H);
+  assert.deepEqual(G.shadowOf(state, [item], T).map(x => x.paired), [undefined, false]);
+});
+
+test('前次費率限定訊號前 8h，不把當下或持有期結算混入分組', () => {
+  for (const extra of [false, true]) {
+    const { r, bars, rates } = paperFixture();
+    rates.set(T - 9 * H, .1);
+    if (extra) { rates.set(T - H, 0); rates.set(T - 4 * H, .01); }
+    settlePaper(r, bars, rates, T + 73 * H);
+    assert.deepEqual(r.paper.lastRate, extra ? { at: T - H, rate: 0 } : null);
+    assert.equal(r.paper.net, -.11);
+    assert.equal(paperCuts([r]).find(x => x.factor === 'rate').key, extra ? 'flat' : 'na');
+  }
+});
+
+test('分組按規則和台灣日期去重，獨立保留缺值，排除未結算和舊版', () => {
+  const e = Date.UTC(2026, 10, 12, 16);
+  const row = (t, net, extra) => ({ t, k: 'gnew', b: 'X', rg: 'bear',
+    paper: { v: 1, status: 'done', net, stress: net - .25, ...extra } });
+  const rows = [row(e - H, 2, { paired: true, oi4: { change: -.02 } }),
+    row(e, -1, { paired: false, oi4: { change: 0 } }), row(e + H, .5),
+    row(e, 100, { status: 'pending' }), row(e, 100, { v: 0 }),
+    { ...row(e, 1), k: 'gold' }];
+  const cuts = paperCuts(rows).filter(x => x.k === 'gnew');
+  assert.deepEqual(cuts.find(x => x.factor === 'btc'), { k: 'gnew', factor: 'btc', key: 'bear',
+    n: 3, days: 2, coins: 1, win: 66.6667, avg: .5, stress: .25, ex1: -.25 });
+  assert.deepEqual(cuts.filter(x => x.factor === 'oi').map(x => x.key), ['down', 'flat', 'na']);
+  assert.deepEqual(cuts.filter(x => x.factor === 'pair').map(x => x.key), ['both', 'na', 'only']);
+  assert.equal(cuts.find(x => x.factor === 'oi').ex1, null);
+  const s = summarize(rows, e + 8 * 24 * H);
+  assert.deepEqual(s.win[7].cuts, []);
+  assert.deepEqual(s.win[30].cuts, s.win.all.cuts);
+  assert.match(renderMd(s), /去最佳一筆/);
+});
+
+test('BTC 4H 缺 K 後重新暖身 50 根，不採用未收盤區間', () => {
+  const bars = new Map();
+  for (let i = 0; i < 404; i++) {
+    if (i === 200) continue;
+    const t = T + i * H;
+    bars.set(t, [t, 1, 1, 1, i + 1]);
+  }
+  const at = regimeFn(bars);
+  assert.equal(at(T + 200 * H), 'bull');
+  assert.equal(at(T + 403 * H), null);
+  assert.equal(at(T + 404 * H), 'bull');
+});
+
+test('成績 Issue 過長時只減少顯示明細，保留統計與原始資料', () => {
+  const state = { win: { all: { cuts: [{ n: 99 }] } }, recent: Array.from({ length: 120 }, (_, i) => ({ i })) };
+  const body = embedScore('x'.repeat(63750), state);
+  assert.ok(body.length <= 64000);
+  const encoded = body.split('<!-- SCORE_STATE\n')[1].split('\n')[0];
+  const saved = JSON.parse(gunzipSync(Buffer.from(encoded, 'base64')));
+  assert.deepEqual(saved.win, state.win);
+  assert.equal(state.recent.length, 120);
+  assert.ok(saved.recent.length < 120);
+  assert.deepEqual(saved.recent, state.recent.slice(0, saved.recent.length));
 });
