@@ -1,0 +1,3 @@
+{"model":2,"cat":"crypto","conflict":false,"observed":1798732904540,"t":1798732800000,"k":"gnew","b":"ENJ","key":"ENJ","tfs":["4h"],"c":0.02072,"brk":0.02108,"peak":0.02734,"avoid":1,"tags":["spike","wake"],"src":["okx","ENJ-USDT-SWAP"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1798732904540,"t":1798732800000,"k":"gold","b":"ENJ","key":"ENJ","tfs":["4h"],"c":0.02072,"brk":0.02108,"peak":0.02734,"avoid":1,"tags":["spike","wake"],"src":["okx","ENJ-USDT-SWAP"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1798732904540,"t":1798732800000,"k":"gplan","b":"ENJ","key":"ENJ","tfs":["4h"],"c":0.02072,"brk":0.02108,"peak":0.02734,"lim":0.0209,"sl":0.02734,"qv":62828896,"push":0,"avoid":1,"tags":["spike","wake"],"src":["okx","ENJ-USDT-SWAP"]}
