@@ -5,3 +5,4 @@
 {"model":2,"cat":"crypto","conflict":false,"observed":1798675300880,"t":1798675200000,"k":"gold","b":"ACU","key":"ACU","tfs":["4h"],"c":0.10535,"brk":0.10646,"peak":0.13598,"avoid":0,"tags":["spike"],"src":["okx","ACU-USDT-SWAP"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798675300880,"t":1798675200000,"k":"gplan","b":"ACU","key":"ACU","tfs":["4h"],"c":0.10535,"brk":0.10646,"peak":0.13598,"lim":0.105905,"sl":0.13598,"qv":99734735,"push":1,"avoid":0,"tags":["spike"],"src":["okx","ACU-USDT-SWAP"]}
 {"model":2,"cat":"crypto","conflict":false,"observed":1798678914051,"t":1798678800000,"k":"gold","b":"RED","key":"RED","tfs":["1h"],"c":0.1109,"brk":0.1149,"peak":0.1668,"avoid":0,"tags":["spike"],"src":["bitget","REDUSDT"]}
+{"model":2,"cat":"crypto","conflict":false,"observed":1798682518409,"t":1798682400000,"k":"gold","b":"BAN","key":"BAN","tfs":["1h"],"c":0.09951,"brk":0.1014,"peak":0.10836,"avoid":0,"tags":["spike"],"src":["bitget","BANUSDT"]}
